@@ -14,17 +14,18 @@
   body{margin:0;min-height:100vh;background:#F4F8F2;color:#14281B;font-family:'Noto Sans KR',sans-serif}
   a{color:inherit}
   .site-shell{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
-  .sidebar{position:sticky;top:0;height:100vh;padding:28px 20px 24px;background:#EAF3E7;border-right:1px solid #D7E5D4;display:flex;flex-direction:column;align-items:stretch}
-  .brand-card{display:block;margin:0 0 42px;padding:12px;background:#fff;border:1px solid #D7E5D4;border-radius:14px}
+  .sidebar{position:sticky;top:0;height:100vh;padding:28px 20px 24px;background:#0F3D1F;border-right:1px solid #0B2E17;display:flex;flex-direction:column;align-items:stretch}
+  .brand-card{display:block;margin:0 0 42px;padding:4px 6px;border-radius:10px}
+  .brand-card:focus-visible{outline:2px solid #7ED67A;outline-offset:3px}
   .brand-card img{display:block;width:100%;height:auto}
   .nav-label,.eyebrow,.section-kicker{font-size:11px;font-weight:900;letter-spacing:.16em;color:#68806D}
-  .nav-label{margin:0 0 12px 10px}
+  .nav-label{margin:0 0 12px 10px;color:#9FC4A2}
   .sidebar nav{display:flex;flex-direction:column;gap:4px}
-  .nav-link{display:flex;align-items:center;gap:12px;min-height:46px;padding:10px 12px;border-radius:11px;color:#365343;font-size:14px;font-weight:700;text-decoration:none;transition:background .18s,color .18s}
-  .nav-link:hover,.nav-link:focus-visible{background:#FCFEFB;color:#0F3D1F;outline:none}
-  .nav-index{width:24px;flex:0 0 24px;color:#7B8F80;font-family:'IBM Plex Mono',monospace;font-size:11px}
-  .sidebar-bottom{display:flex;align-items:flex-start;gap:9px;margin-top:auto;padding:16px 8px 0;border-top:1px solid #D7E5D4;color:#68806D;font-size:11px;line-height:1.6}
-  .status-dot{width:7px;height:7px;flex:0 0 7px;margin-top:5px;border-radius:50%;background:#65B85F}
+  .nav-link{display:flex;align-items:center;gap:12px;min-height:46px;padding:10px 12px;border-radius:11px;color:#DCEBDB;font-size:14px;font-weight:700;text-decoration:none;transition:background .18s,color .18s}
+  .nav-link:hover,.nav-link:focus-visible{background:#1F5A33;color:#FFFFFF;outline:none}
+  .nav-index{width:24px;flex:0 0 24px;color:#8FB894;font-family:'IBM Plex Mono',monospace;font-size:11px}
+  .sidebar-bottom{display:flex;align-items:flex-start;gap:9px;margin-top:auto;padding:16px 8px 0;border-top:1px solid #2E5A3A;color:#A9C7AB;font-size:11px;line-height:1.6}
+  .status-dot{width:7px;height:7px;flex:0 0 7px;margin-top:5px;border-radius:50%;background:#7ED67A}
   .content{width:min(100%,1080px);margin:0 auto;padding:clamp(32px,6vw,72px) clamp(20px,6vw,76px) 52px}
   .hero{padding:0 0 54px;border-bottom:1px solid #D7E5D4}
   .eyebrow{display:flex;align-items:center;gap:9px;margin-bottom:22px;color:#0F3D1F}
@@ -33,6 +34,21 @@
   .hero-copy{max-width:700px;margin:0;color:#52685A;font-size:clamp(16px,1.8vw,19px);line-height:1.8}
   .flow-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
   .flow-tag{padding:8px 12px;border:1px solid #D7E5D4;border-radius:999px;background:#FCFEFB;color:#365343;font-size:12px;font-weight:700}
+  .hero-visual{position:relative;margin:38px 0 0;padding:clamp(18px,3vw,28px);border-radius:24px;background-color:#0F3D1F;background-image:linear-gradient(#FFFFFF0D 1px,transparent 1px),linear-gradient(90deg,#FFFFFF0D 1px,transparent 1px);background-size:28px 28px;color:#FFFFFF}
+  .hv-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;margin:0 0 16px}
+  .hv-head b{font-size:15px;font-weight:900;letter-spacing:-.01em}
+  .hv-head span{color:#A9C7AB;font-size:12px}
+  .hv-flow{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr) 44px minmax(0,1fr);align-items:stretch}
+  .hv-stage{display:flex;flex-direction:column;min-width:0;border-radius:16px;background:#FCFEFB;color:#14281B;overflow:hidden}
+  .hv-art{display:block;width:100%;height:auto;background:#EEF5EC}
+  .hv-cap{display:grid;gap:3px;padding:13px 15px 15px}
+  .hv-step{color:#2E7D32;font-size:11px;font-weight:900;letter-spacing:.08em}
+  .hv-cap b{font-size:15px;font-weight:900;line-height:1.35}
+  .hv-cap span:last-child{color:#52685A;font-size:12px;line-height:1.55}
+  .hv-arrow{position:relative;display:flex;align-items:center;justify-content:center}
+  .hv-arrow svg{width:30px;height:30px}
+  .hv-arrow em{position:absolute;top:calc(50% + 18px);left:50%;transform:translateX(-50%);color:#9FE09A;font-size:10px;font-style:normal;font-weight:700;white-space:nowrap}
+  .hv-note{margin:14px 0 0;color:#A9C7AB;font-size:11px;line-height:1.6}
   .content-section{padding-top:64px;scroll-margin-top:32px}
   .section-kicker{margin-bottom:10px;color:#0F3D1F}
   h2{margin:0 0 16px;font-size:clamp(26px,3.5vw,38px);font-weight:900;line-height:1.25;letter-spacing:-.035em}
@@ -67,7 +83,7 @@
   footer{margin-top:58px;padding-top:18px;border-top:1px solid #D7E5D4;color:#7B8F80;font-size:11px;line-height:1.7}
   @media(max-width:850px){
     .site-shell{grid-template-columns:minmax(0,1fr)}
-    .sidebar{z-index:10;height:auto;min-height:70px;padding:10px 16px;flex-direction:row;align-items:center;gap:18px;border-right:0;border-bottom:1px solid #D7E5D4}
+    .sidebar{z-index:10;height:auto;min-height:70px;padding:10px 16px;flex-direction:row;align-items:center;gap:18px;border-right:0;border-bottom:1px solid #0B2E17}
     .brand-card{width:132px;flex:0 0 132px;margin:0;padding:7px 8px;border-radius:10px}
     .nav-label,.sidebar-bottom{display:none}
     .sidebar nav{min-width:0;flex:1;flex-direction:row;gap:3px;overflow-x:auto;scrollbar-width:none}
@@ -79,6 +95,12 @@
     .content-section{padding-top:52px}
   }
   @media(max-width:560px){
+    .hv-flow{grid-template-columns:minmax(0,1fr);gap:0}
+    .hv-arrow{height:44px}
+    .hv-arrow svg{transform:rotate(90deg)}
+    .hv-arrow em{top:50%;left:calc(50% + 24px);transform:translateY(-50%)}
+    .hv-stage{display:grid;grid-template-columns:42% minmax(0,1fr);align-items:center}
+    .hv-art{height:100%;object-fit:cover}
     html{scroll-padding-top:74px}
     .sidebar{min-height:62px;padding:8px 10px;gap:10px}
     .brand-card{width:98px;flex-basis:98px;padding:6px;border-radius:9px}
@@ -108,7 +130,7 @@
 <body>
 <div class="site-shell" id="top">
   <aside class="sidebar" aria-label="MED-CORE 프로젝트 메뉴">
-    <a class="brand-card" href="#top" aria-label="MED-CORE 첫 화면"><img src="assets/med-core-logo.png" alt="MED-CORE"></a>
+    <a class="brand-card" href="#top" aria-label="MED-CORE 첫 화면"><img src="assets/med-core-logo-white.png" alt="MED-CORE"></a>
     <div class="nav-label">PROJECT</div>
     <nav aria-label="페이지 내 이동">
       <a class="nav-link" href="#meaning"><span class="nav-index">01</span><span>MED-CORE의 의미</span></a>
@@ -124,6 +146,69 @@
       <h1 id="page-title">위험을 먼저 보고,<br>현장 대응을 잇습니다.</h1>
       <p class="hero-copy">격오지 훈련 중 생기는 온열질환·저체온증 위험을 미리 살피고, 현장 경고부터 지통실·의무대 보고까지 연결하는 국방 예방의료 AI입니다.</p>
       <div class="flow-tags" aria-label="MED-CORE 대응 흐름"><span class="flow-tag">사전 예방</span><span class="flow-tag">현장 대응</span><span class="flow-tag">보고·환류</span></div>
+      <figure class="hero-visual" aria-labelledby="hv-title">
+        <div class="hv-head"><b id="hv-title">한눈에 보는 MED-CORE</b><span>패치 → 소대장 단말 → 지통실·의무대, 부대 폐쇄망 안에서</span></div>
+        <div class="hv-flow">
+          <div class="hv-stage">
+            <svg class="hv-art" viewBox="0 0 240 150" role="img" aria-label="위팔 안쪽, 겨드랑이 바로 아래에 감은 생체 패치에서 체온 추세 신호가 올라오는 그림">
+              <path d="M0 0 H62 C66 50 68 110 66 150 H0 Z" fill="#DCC7B0"/>
+              <path d="M64 0 C110 -4 160 6 176 34 C184 70 182 112 172 150 H104 C98 112 94 74 92 46 C88 26 78 12 64 0 Z" fill="#E8D6C2"/>
+              <path d="M92 50 C120 44 160 44 182 50 L182 82 C160 76 122 76 94 82 Z" fill="#CFE3CB"/>
+              <path d="M93 58 C121 52 160 52 182 58 L182 70 C160 64 121 64 94 70 Z" fill="#6D7A8C"/>
+              <rect x="96" y="50" width="38" height="30" rx="7" fill="#8FB4E0" stroke="#6E95C6" stroke-width="1.5"/>
+              <rect x="103" y="61" width="24" height="8" rx="2" fill="#FFFFFF"/>
+              <circle cx="115" cy="65" r="27" fill="none" stroke="#2E7D32" stroke-width="1.6" stroke-dasharray="3 4"/>
+              <path d="M150 112 h10 l6 -14 l8 26 l7 -20 l5 8 h10" fill="none" stroke="#2E7D32" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="150" y="16" width="78" height="30" rx="8" fill="#0F3D1F"/>
+              <text x="189" y="29" text-anchor="middle" font-size="9" fill="#9FE09A" font-weight="700">심부체온</text>
+              <text x="189" y="41" text-anchor="middle" font-size="11" fill="#FFFFFF" font-weight="900">37.9°C ↑</text>
+            </svg>
+            <div class="hv-cap"><span class="hv-step">01 · 측정</span><b>위팔 안쪽 생체 패치</b><span>심부체온·심박을 30분 추세로 측정</span></div>
+          </div>
+          <div class="hv-arrow"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 15h19" stroke="#7ED67A" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 4"/><path d="M18 9l7 6-7 6" fill="none" stroke="#7ED67A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><em>BLE</em></div>
+          <div class="hv-stage">
+            <svg class="hv-art" viewBox="0 0 240 150" role="img" aria-label="소대장 단말 화면에 약 18분 뒤 기준 도달 예상 경고와 처치 안내 버튼이 뜬 그림">
+              <rect x="78" y="8" width="84" height="138" rx="14" fill="#0F3D1F"/>
+              <rect x="84" y="18" width="72" height="118" rx="8" fill="#F4F8F2"/>
+              <rect x="89" y="24" width="62" height="34" rx="5" fill="#FBF0D9"/>
+              <text x="94" y="35" font-size="7" fill="#A8701A" font-weight="900">주의 · 박OO 상병</text>
+              <text x="94" y="48" font-size="9.5" fill="#14281B" font-weight="900">18분 뒤 기준</text>
+              <line x1="89" y1="72" x2="151" y2="72" stroke="#A8342A" stroke-width="1" stroke-dasharray="3 3"/>
+              <polyline points="89,100 99,96 109,92 119,88 129,84" fill="none" stroke="#A8701A" stroke-width="2"/>
+              <polyline points="129,84 150,73" fill="none" stroke="#A8701A" stroke-width="1.6" stroke-dasharray="2 3"/>
+              <rect x="89" y="112" width="62" height="16" rx="5" fill="#7ED67A"/>
+              <text x="120" y="123" text-anchor="middle" font-size="7.5" fill="#0F3D1F" font-weight="900">처치 안내 보기</text>
+              <circle cx="186" cy="40" r="15" fill="#FBF0D9"/>
+              <path d="M186 31 v11 M186 47 v1" stroke="#A8701A" stroke-width="3" stroke-linecap="round"/>
+              <path d="M58 50 a20 20 0 0 1 0 40 M50 58 a10 10 0 0 1 0 24" fill="none" stroke="#7ED67A" stroke-width="2" stroke-linecap="round" transform="rotate(180 54 70)"/>
+            </svg>
+            <div class="hv-cap"><span class="hv-step">02 · 경고</span><b>소대장 단말</b><span>위험 약 20분 전 경고와 처치 안내 (목표)</span></div>
+          </div>
+          <div class="hv-arrow"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 15h19" stroke="#7ED67A" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 4"/><path d="M18 9l7 6-7 6" fill="none" stroke="#7ED67A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><em>SBAR</em></div>
+          <div class="hv-stage">
+            <svg class="hv-art" viewBox="0 0 240 150" role="img" aria-label="지통실·의무대 대시보드에 긴급 SBAR 보고가 수신되고 후송 차량이 출발하는 그림">
+              <rect x="22" y="14" width="196" height="122" rx="10" fill="#FCFEFB" stroke="#D7E5D4"/>
+              <rect x="22" y="14" width="196" height="18" rx="10" fill="#0F3D1F"/>
+              <rect x="22" y="26" width="196" height="6" fill="#0F3D1F"/>
+              <circle cx="34" cy="23" r="2.5" fill="#7ED67A"/><circle cx="43" cy="23" r="2.5" fill="#9FC4A2"/><circle cx="52" cy="23" r="2.5" fill="#9FC4A2"/>
+              <rect x="30" y="38" width="180" height="16" rx="4" fill="#F6D7D2"/>
+              <rect x="34" y="42" width="30" height="8" rx="2" fill="#A8342A"/>
+              <text x="49" y="48.5" text-anchor="middle" font-size="5.5" fill="#FFFFFF" font-weight="900">긴급</text>
+              <text x="70" y="49" font-size="7" fill="#14281B" font-weight="900">SBAR 수신 · 1소대 38.4°C</text>
+              <text x="32" y="70" font-size="8" fill="#2E7D32" font-weight="900">S</text><rect x="42" y="65" width="70" height="4" rx="2" fill="#D7E5D4"/>
+              <text x="32" y="84" font-size="8" fill="#2E7D32" font-weight="900">B</text><rect x="42" y="79" width="60" height="4" rx="2" fill="#D7E5D4"/>
+              <text x="32" y="98" font-size="8" fill="#2E7D32" font-weight="900">A</text><rect x="42" y="93" width="66" height="4" rx="2" fill="#D7E5D4"/>
+              <text x="32" y="112" font-size="8" fill="#2E7D32" font-weight="900">R</text><rect x="42" y="107" width="54" height="4" rx="2" fill="#D7E5D4"/>
+              <rect x="122" y="62" width="88" height="66" rx="6" fill="#EAF2E7"/>
+              <polyline points="128,120 146,108 162,104 178,88 204,72" fill="none" stroke="#C2D8BE" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="178" cy="88" r="5" fill="#A8342A"/><circle cx="178" cy="88" r="9" fill="none" stroke="#A8342A" stroke-width="1.2"/>
+              <rect x="196" y="66" width="12" height="8" rx="2" fill="#0F3D1F"/>
+            </svg>
+            <div class="hv-cap"><span class="hv-step">03 · 보고</span><b>지통실·의무대 대시보드</b><span>SBAR 동시 수신, 위치·추세 보고 후송 판단</span></div>
+          </div>
+        </div>
+        <p class="hv-note">훈련 전에는 근무표로 고위험 인원을 먼저 선별하고, 위기 기록은 다음 훈련의 경고 기준에 반영합니다. 그림 속 수치는 가상 시연 데이터입니다.</p>
+      </figure>
     </section>
 
     <section class="content-section" id="meaning" aria-labelledby="meaning-title">
