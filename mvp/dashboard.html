@@ -12,16 +12,31 @@
   button{font-family:inherit}
   .mono{font-family:'IBM Plex Mono',monospace}
   .muted{color:#9DB0A6}
-  .page{box-sizing:border-box;padding:20px 24px 28px;display:flex;flex-direction:column;gap:16px;max-width:1600px;margin:0 auto}
-  .card{background:#131F1B;border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+  .page{box-sizing:border-box;padding:clamp(12px,2vw,20px) clamp(12px,3vw,24px) 28px;display:flex;flex-direction:column;gap:16px;max-width:1600px;margin:0 auto;min-width:0}
+  .card{min-width:0;box-sizing:border-box;background:#131F1B;border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;overflow-wrap:anywhere}
   .card h2{margin:0;font-size:16px;font-weight:700}
   .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center}
   .pill{background:#17241F;border-radius:999px;padding:7px 12px;font-size:13px;color:#C5D3CB}
   .chip{background:#17241F;border-radius:8px;padding:6px 10px;font-size:13px}
   .gridbg{background-color:#101B17;background-image:linear-gradient(#1A2924 1px,transparent 1px),linear-gradient(90deg,#1A2924 1px,transparent 1px);background-size:40px 40px;border-radius:12px;overflow:hidden}
   .cols{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
-  .main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px}
+  .main{flex:1.4 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px}
   .side{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:16px}
+  .map-scroll{overflow-x:auto;border-radius:12px;-webkit-overflow-scrolling:touch}
+  .map-scroll svg,.chart-scroll svg{display:block;max-width:none}
+  .chart-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .chart-scroll svg{min-width:560px}
+  .scroll-hint{display:none;color:#9DB0A6;font-size:11px}
+  @media(max-width:900px){.main,.side{flex:1 1 100%}}
+  @media(max-width:600px){
+    .page{gap:12px}
+    .card{padding:14px;border-radius:14px}
+    .page h1{font-size:clamp(18px,5vw,22px)!important;line-height:1.3}
+    .map-scroll svg{min-width:560px}
+    .chart-scroll svg{min-width:520px}
+    .map-scroll svg,.chart-scroll svg{height:auto!important}
+    .scroll-hint{display:block}
+  }
 </style>
 </head>
 <body>
@@ -63,7 +78,8 @@ function render() {
     <div class="main">
       <div class="card">
         <div class="row"><h2>훈련장 위치 · 행군로 9km 지점</h2><span class="muted" style="font-size:12px"><span style="color:#FF8A7A">●</span> 위험 <span style="color:#F2B33D">●</span> 주의 <span style="color:#BCE98F">●</span> 정상 · <span style="color:#E8EFE9">■</span> 후송 차량</span></div>
-        <div class="gridbg"><svg viewBox="0 0 800 300" width="100%" height="300" role="img" aria-label="훈련장 지도: 행군로 위 1소대 위험 1명, 2소대 주의 1명">
+        <span class="scroll-hint">지도를 좌우로 밀어 전체 구간을 확인하세요</span>
+        <div class="gridbg map-scroll"><svg viewBox="0 0 800 300" width="100%" height="300" role="img" aria-label="훈련장 지도: 행군로 위 1소대 위험 1명, 2소대 주의 1명">
           <polyline points="40,250 160,220 260,170 360,160 470,110 600,90 740,50" fill="none" stroke="#3E5A4E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
           <polyline points="40,250 160,220 260,170 360,160 470,110" fill="none" stroke="#BCE98F" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
           <rect x="34" y="262" width="80" height="26" rx="6" fill="#17241F"/><text x="74" y="280" text-anchor="middle" font-size="13" fill="#C5D3CB">출발 07:30</text>
@@ -78,14 +94,15 @@ function render() {
       </div>
       <div class="card">
         <div class="row"><h2>${p.name} · 최근 30분 생체 추세</h2><span class="muted" style="font-size:12px">심부체온(추정) 실선 · 심박 회색 · 개인 기준 ${p.limit.toFixed(1)}°C</span></div>
-        <svg viewBox="0 0 640 200" width="100%" height="200" role="img" aria-label="${p.name} 최근 30분 심부체온과 심박 추세">
+        <span class="scroll-hint">그래프를 좌우로 밀어 시간대를 확인하세요</span>
+        <div class="chart-scroll"><svg viewBox="0 0 640 200" width="100%" height="200" role="img" aria-label="${p.name} 최근 30분 심부체온과 심박 추세">
           <line x1="40" y1="${ly}" x2="630" y2="${ly}" stroke="#FF8A7A" stroke-width="1.5" stroke-dasharray="5 5"/>
           <text x="44" y="${(ly - 6).toFixed(1)}" font-size="12" fill="#FFB3A8">개인 기준 ${p.limit.toFixed(1)}</text>
           <polyline points="${hrPts}" fill="none" stroke="#5E7268" stroke-width="2"/>
           <polyline points="${pts}" fill="none" stroke="${p.color}" stroke-width="3" stroke-linejoin="round"/>
           <text x="40" y="194" font-size="12" fill="#9DB0A6">12:47</text><text x="335" y="194" text-anchor="middle" font-size="12" fill="#9DB0A6">13:02</text><text x="630" y="194" text-anchor="end" font-size="12" fill="#9DB0A6">13:17</text>
           <text x="0" y="22" font-size="12" fill="#9DB0A6">38.8</text><text x="0" y="178" font-size="12" fill="#9DB0A6">36.8</text>
-        </svg>
+        </svg></div>
         <div style="display:flex;flex-wrap:wrap;gap:8px"><span class="chip">13:02 단말 선제 경고</span><span class="chip">13:11 기준 도달</span><span class="chip">13:17 SBAR 전송</span></div>
       </div>
     </div>
