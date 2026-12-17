@@ -3,37 +3,149 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="MED-CORE 국방 예방의료 AI 시연 화면">
 <link rel="icon" type="image/png" sizes="128x128" href="assets/med-core-favicon.png">
 <title>MED-CORE MVP</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:90px}
   body{margin:0;min-height:100vh;background:#F4F8F2;color:#14281B;font-family:'Noto Sans KR',sans-serif}
-  main{max-width:960px;margin:0 auto;padding:clamp(32px,7vw,56px) clamp(16px,4vw,24px);box-sizing:border-box}
-  h1{font-size:clamp(30px,6vw,40px);font-weight:900;margin:0 0 8px;line-height:1.15;overflow-wrap:anywhere}
-  .brand-lockup{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-  .brand-logo{display:block;width:min(440px,100%);max-width:100%;height:auto}
-  p{color:#52685A;line-height:1.6;margin:0 0 32px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
-  a.card{display:flex;min-width:0;flex-direction:column;gap:8px;background:#FCFEFB;border-radius:18px;padding:22px;color:#14281B;text-decoration:none;border:1px solid #D7E5D4}
-  a.card:hover{border-color:#7ED67A}
-  .n{color:#0F3D1F;font-weight:700;font-size:13px}
-  .t{font-size:20px;font-weight:900;line-height:1.3;overflow-wrap:anywhere}
-  .d{color:#52685A;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
-  footer{margin-top:40px;font-size:12px;color:#7B8F80}
+  a{color:inherit}
+  .site-shell{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+  .sidebar{position:sticky;top:0;height:100vh;padding:28px 20px 24px;background:#EAF3E7;border-right:1px solid #D7E5D4;display:flex;flex-direction:column;align-items:stretch}
+  .brand-card{display:block;margin:0 0 42px;padding:12px;background:#fff;border:1px solid #D7E5D4;border-radius:14px}
+  .brand-card img{display:block;width:100%;height:auto}
+  .nav-label,.eyebrow,.section-kicker{font-size:11px;font-weight:900;letter-spacing:.16em;color:#68806D}
+  .nav-label{margin:0 0 12px 10px}
+  .sidebar nav{display:flex;flex-direction:column;gap:4px}
+  .nav-link{display:flex;align-items:center;gap:12px;min-height:46px;padding:10px 12px;border-radius:11px;color:#365343;font-size:14px;font-weight:700;text-decoration:none;transition:background .18s,color .18s}
+  .nav-link:hover,.nav-link:focus-visible{background:#FCFEFB;color:#0F3D1F;outline:none}
+  .nav-index{width:24px;flex:0 0 24px;color:#7B8F80;font-family:'IBM Plex Mono',monospace;font-size:11px}
+  .sidebar-bottom{display:flex;align-items:flex-start;gap:9px;margin-top:auto;padding:16px 8px 0;border-top:1px solid #D7E5D4;color:#68806D;font-size:11px;line-height:1.6}
+  .status-dot{width:7px;height:7px;flex:0 0 7px;margin-top:5px;border-radius:50%;background:#65B85F}
+  .content{width:min(100%,1080px);margin:0 auto;padding:clamp(32px,6vw,72px) clamp(20px,6vw,76px) 52px}
+  .hero{padding:0 0 54px;border-bottom:1px solid #D7E5D4}
+  .eyebrow{display:flex;align-items:center;gap:9px;margin-bottom:22px;color:#0F3D1F}
+  .eyebrow-mark{width:8px;height:8px;border-radius:50%;background:#7ED67A}
+  h1{max-width:760px;margin:0 0 20px;font-size:clamp(38px,5.8vw,68px);font-weight:900;line-height:1.16;letter-spacing:-.055em;overflow-wrap:anywhere}
+  .hero-copy{max-width:700px;margin:0;color:#52685A;font-size:clamp(16px,1.8vw,19px);line-height:1.8}
+  .flow-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+  .flow-tag{padding:8px 12px;border:1px solid #D7E5D4;border-radius:999px;background:#FCFEFB;color:#365343;font-size:12px;font-weight:700}
+  .content-section{padding-top:64px;scroll-margin-top:32px}
+  .section-kicker{margin-bottom:10px;color:#0F3D1F}
+  h2{margin:0 0 16px;font-size:clamp(26px,3.5vw,38px);font-weight:900;line-height:1.25;letter-spacing:-.035em}
+  .section-copy{max-width:760px;margin:0;color:#52685A;font-size:15px;line-height:1.8}
+  .meaning-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+  .meaning-card{min-width:0;padding:18px;border:1px solid #D7E5D4;border-radius:15px;background:#FCFEFB}
+  .meaning-card b{display:block;margin-bottom:7px;color:#0F3D1F;font-size:14px}
+  .meaning-card span{display:block;color:#52685A;font-size:13px;line-height:1.65}
+  .timeline{display:grid;gap:0;margin-top:26px}
+  .timeline-item{position:relative;display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;padding:0 0 25px 22px;border-left:1px solid #B7D1B2}
+  .timeline-item:last-child{padding-bottom:0;border-left-color:transparent}
+  .timeline-item:before{position:absolute;top:5px;left:-5px;width:9px;height:9px;border-radius:50%;background:#65B85F;content:""}
+  .timeline-date{color:#0F3D1F;font-size:12px;font-weight:900;letter-spacing:.04em}
+  .timeline-item h3{margin:0 0 5px;font-size:16px;font-weight:900}
+  .timeline-item p{margin:0;color:#52685A;font-size:13px;line-height:1.7}
+  .mvp-list{display:grid;gap:10px;margin-top:26px}
+  .mvp-link{display:grid;grid-template-columns:44px minmax(0,1fr) 24px;align-items:center;gap:15px;min-width:0;padding:18px 20px;border:1px solid #D7E5D4;border-radius:15px;background:#FCFEFB;color:#14281B;text-decoration:none;transition:border-color .18s,transform .18s,box-shadow .18s}
+  .mvp-link:hover,.mvp-link:focus-visible{border-color:#65B85F;box-shadow:0 8px 22px #0F3D1F10;transform:translateY(-2px);outline:none}
+  .mvp-number{display:grid;width:38px;height:38px;place-items:center;border-radius:11px;background:#EAF3E7;color:#0F3D1F;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600}
+  .mvp-copy{display:grid;gap:4px;min-width:0}
+  .mvp-copy b{font-size:16px;font-weight:900;line-height:1.4;overflow-wrap:anywhere}
+  .mvp-copy span{color:#52685A;font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+  .mvp-arrow{justify-self:end;color:#0F3D1F;font-size:20px}
+  footer{margin-top:58px;padding-top:18px;border-top:1px solid #D7E5D4;color:#7B8F80;font-size:11px;line-height:1.7}
+  @media(max-width:850px){
+    .site-shell{grid-template-columns:minmax(0,1fr)}
+    .sidebar{z-index:10;height:auto;min-height:70px;padding:10px 16px;flex-direction:row;align-items:center;gap:18px;border-right:0;border-bottom:1px solid #D7E5D4}
+    .brand-card{width:132px;flex:0 0 132px;margin:0;padding:7px 8px;border-radius:10px}
+    .nav-label,.sidebar-bottom{display:none}
+    .sidebar nav{min-width:0;flex:1;flex-direction:row;gap:3px;overflow-x:auto;scrollbar-width:none}
+    .sidebar nav::-webkit-scrollbar{display:none}
+    .nav-link{flex:0 0 auto;min-height:40px;padding:8px 10px;font-size:13px}
+    .nav-index{width:auto;flex:0 0 auto;font-size:10px}
+    .content{padding:44px clamp(18px,5vw,40px) 44px}
+    .hero{padding-bottom:42px}
+    .content-section{padding-top:52px}
+  }
+  @media(max-width:560px){
+    html{scroll-padding-top:74px}
+    .sidebar{min-height:62px;padding:8px 10px;gap:10px}
+    .brand-card{width:98px;flex-basis:98px;padding:6px;border-radius:9px}
+    .sidebar nav{gap:1px}
+    .nav-link{min-height:38px;padding:7px 9px;font-size:12px}
+    .nav-index{display:none}
+    .content{padding:34px 18px 38px}
+    .hero{padding-bottom:34px}
+    h1{font-size:clamp(36px,10vw,50px)}
+    .meaning-grid{grid-template-columns:1fr}
+    .meaning-card{padding:15px 16px}
+    .timeline-item{grid-template-columns:1fr;gap:5px;padding-left:18px}
+    .mvp-link{grid-template-columns:36px minmax(0,1fr) 18px;gap:11px;padding:15px 13px}
+    .mvp-number{width:34px;height:34px}
+    .mvp-copy b{font-size:15px}
+    .mvp-copy span{font-size:12px}
+  }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.nav-link,.mvp-link{transition:none}}
 </style>
 </head>
 <body>
-<main>
-  <h1 class="brand-lockup"><img class="brand-logo" src="assets/med-core-logo.png" alt="MED-CORE"></h1>
-  <p>스트랩이 생체 추세를 재고, 소대장 단말이 경고와 처치를 안내하고, 위기 시 SBAR 보고서가 지통실·의무대로 갑니다.</p>
-  <div class="grid">
-    <a class="card" href="strap.html"><span class="n">01</span><span class="t">팔 착용 스트랩</span><span class="d">위팔 안쪽에 감는 센서 패치의 구조와 목표 사양</span></a>
-    <a class="card" href="terminal.html"><span class="n">02</span><span class="t">소대장 단말</span><span class="d">소대 현황 → 개인 상세·처치 안내 → SBAR 전송</span></a>
-    <a class="card" href="dashboard.html"><span class="n">03</span><span class="t">지통실·의무대 대시보드</span><span class="d">긴급 SBAR 수신, 위치·추세, 후송 진행, 위험 지도</span></a>
-    <a class="card" href="https://med-core-seven.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="n">04</span><span class="t">자세한 정보</span><span class="d">MED-CORE 프로젝트 소개 더 보기</span></a>
-  </div>
-  <footer>2026 동계 K-국방 보건의료 리더스캠프 9팀 · 모든 수치와 인물은 가상 시연 데이터입니다. 경고 기준값은 예시이며 실제 기준은 의무 인력이 정합니다.</footer>
-</main>
+<div class="site-shell" id="top">
+  <aside class="sidebar" aria-label="MED-CORE 프로젝트 메뉴">
+    <a class="brand-card" href="#top" aria-label="MED-CORE 첫 화면"><img src="assets/med-core-logo.png" alt="MED-CORE"></a>
+    <div class="nav-label">PROJECT</div>
+    <nav aria-label="페이지 내 이동">
+      <a class="nav-link" href="#meaning"><span class="nav-index">01</span><span>MED-CORE의 의미</span></a>
+      <a class="nav-link" href="#history"><span class="nav-index">02</span><span>OUR HISTORY</span></a>
+      <a class="nav-link" href="#mvp"><span class="nav-index">03</span><span>MVP 둘러보기</span></a>
+      <a class="nav-link" href="https://med-core-seven.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="nav-index">↗</span><span>자세한 정보</span></a>
+    </nav>
+    <div class="sidebar-bottom"><span class="status-dot" aria-hidden="true"></span><span>2026 동계 K-국방 보건의료 리더스캠프 9팀</span></div>
+  </aside>
+  <main class="content">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>FIELD HEALTHCARE · AI</div>
+      <h1 id="page-title">위험을 먼저 보고,<br>현장 대응을 잇습니다.</h1>
+      <p class="hero-copy">격오지 훈련 중 생기는 온열질환·저체온증 위험을 미리 살피고, 현장 경고부터 지통실·의무대 보고까지 연결하는 국방 예방의료 AI입니다.</p>
+      <div class="flow-tags" aria-label="MED-CORE 대응 흐름"><span class="flow-tag">사전 예방</span><span class="flow-tag">현장 대응</span><span class="flow-tag">보고·환류</span></div>
+    </section>
+
+    <section class="content-section" id="meaning" aria-labelledby="meaning-title">
+      <div class="section-kicker">01 / ABOUT</div>
+      <h2 id="meaning-title">MED-CORE의 의미</h2>
+      <p class="section-copy">MED-CORE는 훈련 전 위험 예측, 훈련 중 생체 추세 경고와 처치 안내, 위기 시 SBAR 보고를 하나의 흐름으로 잇습니다. 개인의 상태를 일찍 알아차리고 부대의 대응이 늦지 않도록 돕는 것이 프로젝트의 방향입니다.</p>
+      <div class="meaning-grid">
+        <article class="meaning-card"><b>예방</b><span>훈련 일정과 환경을 고려해 위험 인원과 시간대를 미리 살핍니다.</span></article>
+        <article class="meaning-card"><b>현장 대응</b><span>개인별 생체 추세를 바탕으로 경고와 현장 조치 안내를 제공합니다.</span></article>
+        <article class="meaning-card"><b>보고·환류</b><span>현장 기록을 SBAR로 정리하고 다음 훈련의 안전 기준에 반영합니다.</span></article>
+      </div>
+    </section>
+
+    <section class="content-section" id="history" aria-labelledby="history-title">
+      <div class="section-kicker">02 / OUR HISTORY</div>
+      <h2 id="history-title">우리의 HISTORY</h2>
+      <div class="timeline">
+        <article class="timeline-item"><div class="timeline-date">2026 · 기획</div><div><h3>동계 K-국방 보건의료 리더스캠프 9팀</h3><p>격오지 훈련에서 예방의료와 현장 대응을 연결하는 아이디어로 MED-CORE를 기획했습니다.</p></div></article>
+        <article class="timeline-item"><div class="timeline-date">2026 · MVP</div><div><h3>기획을 시연 화면으로 구현</h3><p>팔 착용 센서 패치, 소대장 단말, 지통실·의무대 대시보드의 흐름을 살펴볼 수 있도록 만들었습니다.</p></div></article>
+      </div>
+    </section>
+
+    <section class="content-section" id="mvp" aria-labelledby="mvp-title">
+      <div class="section-kicker">03 / DEMO</div>
+      <h2 id="mvp-title">MVP 둘러보기</h2>
+      <p class="section-copy">각 화면을 열어 MED-CORE의 예방·대응·보고 흐름을 확인하세요.</p>
+      <div class="mvp-list">
+        <a class="mvp-link" href="strap.html"><span class="mvp-number">01</span><span class="mvp-copy"><b>팔 착용 스트랩</b><span>위팔 안쪽에 감는 센서 패치의 구조와 목표 사양</span></span><span class="mvp-arrow" aria-hidden="true">↗</span></a>
+        <a class="mvp-link" href="terminal.html"><span class="mvp-number">02</span><span class="mvp-copy"><b>소대장 단말</b><span>소대 현황 → 개인 상세·처치 안내 → SBAR 전송</span></span><span class="mvp-arrow" aria-hidden="true">↗</span></a>
+        <a class="mvp-link" href="dashboard.html"><span class="mvp-number">03</span><span class="mvp-copy"><b>지통실·의무대 대시보드</b><span>긴급 SBAR 수신, 위치·추세, 후송 진행, 위험 지도</span></span><span class="mvp-arrow" aria-hidden="true">↗</span></a>
+        <a class="mvp-link" href="https://med-core-seven.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="mvp-number">04</span><span class="mvp-copy"><b>자세한 정보</b><span>MED-CORE 프로젝트 소개 더 보기</span></span><span class="mvp-arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <footer>2026 동계 K-국방 보건의료 리더스캠프 9팀 · 모든 수치와 인물은 가상 시연 데이터입니다. 경고 기준값은 예시이며 실제 기준은 의무 인력이 정합니다.</footer>
+  </main>
+</div>
 </body>
 </html>
