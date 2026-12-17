@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MED-CORE 소대장 단말</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;background:#D9DED8;font-family:'Noto Sans KR',sans-serif}
+  .top{text-align:center;padding:16px 0 0}
+  .top a{color:#216649}
+  .stage{display:flex;justify-content:center;padding:20px}
+  #app{width:390px;height:844px;box-sizing:border-box;background:#0E1613;color:#E8EFE9;display:flex;flex-direction:column;overflow:hidden;border-radius:28px;box-shadow:0 0 0 10px #1C2420}
+  button{font-family:inherit}
+  .mono{font-family:'IBM Plex Mono',monospace}
+  .hdr{padding:22px 20px 14px;display:flex;flex-direction:column;gap:12px;border-bottom:1px solid #22322B}
+  .bar{padding:18px 20px 12px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #22322B}
+  .back{width:44px;height:44px;border:0;border-radius:12px;background:#17241F;color:#E8EFE9;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .scroll{flex:1;overflow-y:auto}
+  .muted{color:#9DB0A6}
+</style>
+</head>
+<body>
+<p class="top"><a href="index.html">← MVP 목록</a> · 가상 시연 데이터</p>
+<div class="stage"><div id="app" aria-live="polite"></div></div>
+<script>
+const C = {
+  danger: { color: '#FF8A7A', bg: '#3A1A16', label: '위험' },
+  warn: { color: '#F2B33D', bg: '#3A2B10', label: '주의' },
+  ok: { color: '#BCE98F', bg: '#17241F', label: '정상' }
+};
+const RAW = [
+  { name: '최OO 일병', squad: '1분대', fatigue: '높음', duty: '전날 02–04시 경계근무', temp: 38.4, hr: 168, lv: 'danger', limit: 38.1, trend: [37.4, 37.6, 37.8, 37.9, 38.1, 38.3, 38.4], pred: [38.4, 38.55] },
+  { name: '박OO 상병', squad: '2분대', fatigue: '높음', duty: '전날 00–02시 경계근무', temp: 37.9, hr: 151, lv: 'warn', limit: 38.1, trend: [37.3, 37.4, 37.5, 37.6, 37.7, 37.8, 37.9], pred: [37.9, 38.12] },
+  { name: '이OO 일병', squad: '1분대', fatigue: '보통', duty: '전날 근무 없음', temp: 37.6, hr: 138, lv: 'ok', limit: 38.3, trend: [37.2, 37.3, 37.4, 37.5, 37.5, 37.6, 37.6], pred: [37.6, 37.7] },
+  { name: '강OO 이병', squad: '2분대', fatigue: '보통', duty: '전날 22–24시 근무', temp: 37.6, hr: 140, lv: 'ok', limit: 38.3, trend: [37.2, 37.3, 37.3, 37.4, 37.5, 37.5, 37.6], pred: [37.6, 37.7] },
+  { name: '정OO 이병', squad: '3분대', fatigue: '보통', duty: '전날 근무 없음', temp: 37.5, hr: 133, lv: 'ok', limit: 38.3, trend: [37.1, 37.2, 37.3, 37.3, 37.4, 37.5, 37.5], pred: [37.5, 37.6] },
+  { name: '한OO 일병', squad: '3분대', fatigue: '낮음', duty: '전날 근무 없음', temp: 37.4, hr: 126, lv: 'ok', limit: 38.5, trend: [37.1, 37.1, 37.2, 37.3, 37.3, 37.4, 37.4], pred: [37.4, 37.5] },
+  { name: '김OO 병장', squad: '2분대', fatigue: '낮음', duty: '전날 근무 없음', temp: 37.3, hr: 121, lv: 'ok', limit: 38.5, trend: [37.0, 37.1, 37.1, 37.2, 37.2, 37.3, 37.3], pred: [37.3, 37.4] },
+  { name: '윤OO 상병', squad: '1분대', fatigue: '낮음', duty: '전날 근무 없음', temp: 37.2, hr: 118, lv: 'ok', limit: 38.5, trend: [36.9, 37.0, 37.0, 37.1, 37.1, 37.2, 37.2], pred: [37.2, 37.3] }
+];
+const y = (t) => (100 - (t - 36.8) / 2.0 * 96).toFixed(1);
+const S = RAW.map((r) => {
+  const c = C[r.lv];
+  return Object.assign({}, r, c, {
+    t: r.temp.toFixed(1), lim: r.limit.toFixed(1),
+    pts: r.trend.map((t, k) => (k * 31) + ',' + y(t)).join(' '),
+    predPts: '186,' + y(r.pred[0]) + ' 300,' + y(r.pred[1]),
+    limitY: y(r.limit),
+    headline: r.lv === 'danger' ? '기준 초과 · 즉시 처치' : (r.lv === 'warn' ? '약 18분 뒤 기준 도달 예상' : '안정 · 추세 정상'),
+    why: r.fatigue === '높음' ? '야간근무 피로로 0.4°C 하향' : (r.fatigue === '보통' ? '피로 보통, 0.2°C 하향' : '기본 기준'),
+    steps: r.lv === 'danger'
+      ? ['즉시 행군 중지, 그늘로 이동', '장구 해제, 상의 풀기', '물·얼음으로 목·겨드랑이 냉각', '의식·말투 변화 확인, 후송 요청']
+      : (r.lv === 'warn' ? ['속도 늦추고 대열 뒤로 이동', '수분 300ml 섭취', '10분 뒤 단말 재확인', '어지럼·구토 시 즉시 열외']
+        : ['정상 진행', '휴식 때 수분 섭취', '다음 휴식 때 재확인', '이상 호소 시 단말 확인'])
+  });
+});
+let st = { screen: 'list', sel: 0, done: {}, sent: false };
+const set = (p) => { st = Object.assign({}, st, p); render(); };
+const backBtn = (label, fn) => `<button class="back" aria-label="${label}" onclick="${fn}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>`;
+
+function list() {
+  const n = (lv) => S.filter((s) => s.lv === lv).length;
+  return `<div class="hdr">
+    <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:13px;font-weight:700;color:#BCE98F">1소대 · 혹서기 행군</div><div class="mono muted" style="font-size:13px">13:15 · WBGT 31.2</div></div>
+    <h1 style="margin:0;font-size:24px;font-weight:900">소대 현황</h1>
+    <div class="muted" style="font-size:13px">착용 8명 / 소대 30명 · 근무표 기반 선별</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+      ${[['danger', '#FFB3A8'], ['warn', '#F5CF86'], ['ok', '#9DB0A6']].map(([lv, lc]) => `<div style="background:${C[lv].bg};border-radius:12px;padding:10px 12px"><div style="font-size:12px;color:${lc};font-weight:700">${C[lv].label}</div><div class="mono" style="font-size:22px;font-weight:600;color:${C[lv].color}">${n(lv)}</div></div>`).join('')}
+    </div></div>
+  <div class="scroll" style="padding:8px 12px 16px;display:flex;flex-direction:column;gap:6px">
+    ${S.map((s, i) => `<button onclick="set({screen:'detail',sel:${i},done:{},sent:false})" aria-label="${s.name}, ${s.label}, 심부체온 ${s.t}도" style="width:100%;min-height:64px;border:0;border-radius:14px;background:${s.bg};color:#E8EFE9;display:flex;align-items:center;gap:12px;padding:10px 12px;text-align:left;cursor:pointer">
+      <span style="width:10px;height:10px;border-radius:50%;background:${s.color};flex-shrink:0"></span>
+      <span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:700">${s.name}</span><span class="muted" style="font-size:12px">${s.squad} · 피로 ${s.fatigue}</span></span>
+      <span style="display:flex;flex-direction:column;align-items:flex-end;gap:2px"><span class="mono" style="font-size:16px;font-weight:600;color:${s.color}">${s.t}°C</span><span class="muted" style="font-size:12px">♥ ${s.hr} · ${s.label}</span></span>
+    </button>`).join('')}
+  </div>`;
+}
+
+function detail() {
+  const c = S[st.sel];
+  return `<div class="bar">${backBtn('소대 현황으로 돌아가기', "set({screen:'list'})")}
+    <div style="flex:1"><div style="font-size:18px;font-weight:900">${c.name}</div><div class="muted" style="font-size:12px">${c.squad} · ${c.duty}</div></div>
+    <span style="font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;background:${c.bg};color:${c.color}">${c.label}</span></div>
+  <div class="scroll" style="padding:14px 20px 20px;display:flex;flex-direction:column;gap:14px">
+    <div style="background:${c.bg};border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px">
+      <div style="font-size:13px;font-weight:700;color:${c.color}">${c.headline}</div>
+      <div style="display:flex;align-items:baseline;gap:10px"><span class="mono" style="font-size:40px;font-weight:600">${c.t}°C</span><span style="font-size:13px;color:#C5D3CB">심부체온 추정 · ♥ ${c.hr}</span></div>
+      <div style="font-size:13px;color:#C5D3CB">개인 경고 기준 ${c.lim}°C · ${c.why}</div>
+    </div>
+    <div style="background:#17241F;border-radius:16px;padding:14px 14px 10px">
+      <div class="muted" style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px"><span>최근 30분 추세</span><span>점선 = 예측</span></div>
+      <svg viewBox="0 0 310 120" width="310" height="120" role="img" aria-label="${c.name} 최근 30분 심부체온 추세, 경고 기준 ${c.lim}도">
+        <line x1="0" y1="${c.limitY}" x2="310" y2="${c.limitY}" stroke="#FF8A7A" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <text x="306" y="${(c.limitY - 5).toFixed(1)}" text-anchor="end" font-size="11" fill="#FFB3A8">기준 ${c.lim}</text>
+        <polyline points="${c.pts}" fill="none" stroke="${c.color}" stroke-width="2.5" stroke-linejoin="round"/>
+        <polyline points="${c.predPts}" fill="none" stroke="${c.color}" stroke-width="2" stroke-dasharray="3 4"/>
+        <text x="0" y="116" font-size="11" fill="#9DB0A6">12:45</text><text x="186" y="116" text-anchor="middle" font-size="11" fill="#9DB0A6">지금</text>
+      </svg>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="font-size:13px;font-weight:700;color:#BCE98F">지금 할 일 · 비의료인 처치 안내</div>
+      ${c.steps.map((t, k) => { const d = !!st.done[k]; return `<button onclick="toggle(${k})" aria-pressed="${d}" style="min-height:48px;border:1px solid #2A3D35;border-radius:12px;background:${d ? '#1F3A2C' : '#121D19'};color:#E8EFE9;display:flex;align-items:center;gap:12px;padding:10px 12px;text-align:left;cursor:pointer;font-size:14px"><span style="width:22px;height:22px;border-radius:6px;border:2px solid #BCE98F;background:${d ? '#BCE98F' : 'transparent'};flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#0E1613;font-size:14px;font-weight:900">${d ? '✓' : ''}</span><span>${t}</span></button>`; }).join('')}
+    </div>
+    <button onclick="set({screen:'sbar'})" style="min-height:54px;border:0;border-radius:14px;background:#BCE98F;color:#0E1613;font-size:16px;font-weight:900;cursor:pointer">SBAR 보고서 확인 · 전송</button>
+  </div>`;
+}
+
+function sbar() {
+  const c = S[st.sel];
+  const done = c.steps.filter((t, k) => st.done[k]);
+  const rows = [
+    ['S', '상황', `13:15 ${c.squad} ${c.name}, 혹서기 행군 중 심부체온 ${c.t}°C, 심박 ${c.hr}. 개인 기준 ${c.lim}°C ${c.lv === 'danger' ? '초과.' : '접근.'}`],
+    ['B', '배경', `${c.duty}, 근무표 피로 ${c.fatigue}. WBGT 31.2, 행군 9km 지점.`],
+    ['A', '평가(추정)', '최근 30분 지속 상승 추세. 온열질환 의심. 진단은 의무 인력 판단.'],
+    ['R', '요청·처치', (done.length ? '처치: ' + done.join(', ') + '. ' : '처치 기록 없음. ') + '의무대 확인 및 후송 판단 요청.']
+  ];
+  return `<div class="bar">${backBtn('처치 안내로 돌아가기', "set({screen:'detail'})")}
+    <div style="flex:1"><div style="font-size:18px;font-weight:900">SBAR 보고 초안</div><div class="muted" style="font-size:12px">자동 작성 · 간부 확인 후 전송</div></div></div>
+  <div class="scroll" style="padding:14px 20px 20px;display:flex;flex-direction:column;gap:10px">
+    ${rows.map(([k, t, v]) => `<div style="background:#17241F;border-radius:14px;padding:12px 14px;display:flex;gap:12px"><span class="mono" style="font-size:22px;font-weight:600;color:#BCE98F;width:20px">${k}</span><span style="flex:1;display:flex;flex-direction:column;gap:3px"><span class="muted" style="font-size:12px;font-weight:700">${t}</span><span style="font-size:14px;line-height:1.5">${v}</span></span></div>`).join('')}
+    <div class="muted" style="font-size:12px">받는 곳 · 3대대 지휘통제실, 대대 의무대 (부대 폐쇄망)</div>
+    ${st.sent
+      ? `<div style="min-height:54px;border-radius:14px;background:#1F3A2C;color:#BCE98F;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center">13:17 전송 완료 · 의무대 확인 대기</div>`
+      : `<button onclick="set({sent:true})" style="min-height:54px;border:0;border-radius:14px;background:#FF8A7A;color:#1A0C0A;font-size:16px;font-weight:900;cursor:pointer">지통실·의무대 동시 전송</button>`}
+  </div>`;
+}
+
+function toggle(k) { const d = Object.assign({}, st.done); d[k] = !d[k]; set({ done: d }); }
+function render() { document.getElementById('app').innerHTML = st.screen === 'list' ? list() : (st.screen === 'detail' ? detail() : sbar()); }
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>지통실·의무대 대시보드</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B1210}
+a{color:#BCE98F}a:hover{color:#E8EFE9}
+button{font-family:inherit}
+.gridbg{background-color:#101B17;background-image:linear-gradient(#1A2924 1px,transparent 1px),linear-gradient(90deg,#1A2924 1px,transparent 1px);background-size:40px 40px}
+</style>
+</helmet>
+<div style="min-height: 1270px; box-sizing: border-box; background: #0B1210; color: #E8EFE9; font-family: 'Noto Sans KR', sans-serif; padding: 20px 24px 28px; display: flex; flex-direction: column; gap: 16px">
+
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+    <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; color: #BCE98F; font-size: 15px; letter-spacing: 0.06em">MED-CORE</div>
+      <h1 style="margin: 0; font-size: 22px; font-weight: 900">3대대 지휘통제실 · 대대 의무대 관제</h1>
+    </div>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap; font-size: 13px">
+      <span style="background: #17241F; border-radius: 999px; padding: 7px 12px; color: #C5D3CB">혹서기 행군 · 1·2중대</span>
+      <span style="background: #17241F; border-radius: 999px; padding: 7px 12px; color: #BCE98F">● 부대 폐쇄망 연결</span>
+      <span style="background: #17241F; border-radius: 999px; padding: 7px 12px; font-family: 'IBM Plex Mono', monospace; color: #C5D3CB">13:18 · WBGT 31.2</span>
+    </div>
+  </div>
+
+  <div style="background: #3A1A16; border: 1px solid #7A2E24; border-radius: 16px; padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
+    <span style="background: #FF8A7A; color: #1A0C0A; font-weight: 900; font-size: 13px; padding: 5px 10px; border-radius: 8px">긴급 SBAR</span>
+    <span style="font-size: 16px; font-weight: 700">13:17 수신 · 1중대 1소대 최OO 일병 · 심부체온 38.4°C, 개인 기준 초과</span>
+    <span style="font-size: 13px; color: #FFB3A8">보낸 사람 1소대장 · 처치 2단계 진행</span>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+    <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+      <div style="background: #131F1B; border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px"><h2 style="margin: 0; font-size: 16px; font-weight: 700">훈련장 위치 · 행군로 9km 지점</h2><span style="font-size: 12px; color: #9DB0A6"><span style="color: #FF8A7A">●</span> 위험 <span style="color: #F2B33D">●</span> 주의 <span style="color: #BCE98F">●</span> 정상 · <span style="color: #E8EFE9">■</span> 후송 차량</span></div>
+        <div class="gridbg" style="border-radius: 12px; overflow: hidden">
+          <svg viewBox="0 0 800 300" width="100%" height="300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="훈련장 지도: 행군로 위 1소대 위험 1명, 2소대 주의 1명, 의무대에서 후송 차량 출발 대기">
+            <polyline points="40,250 160,220 260,170 360,160 470,110 600,90 740,50" fill="none" stroke="#3E5A4E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"></polyline>
+            <polyline points="40,250 160,220 260,170 360,160 470,110" fill="none" stroke="#BCE98F" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"></polyline>
+            <rect x="34" y="262" width="80" height="26" rx="6" fill="#17241F"></rect><text x="74" y="280" text-anchor="middle" font-size="13" fill="#C5D3CB">출발 07:30</text>
+            <rect x="690" y="16" width="96" height="26" rx="6" fill="#17241F"></rect><text x="738" y="34" text-anchor="middle" font-size="13" fill="#C5D3CB">대대 의무대</text>
+            <rect x="726" y="52" width="22" height="16" rx="3" fill="#E8EFE9"></rect>
+            <circle cx="360" cy="160" r="9" fill="#BCE98F"></circle><circle cx="380" cy="152" r="9" fill="#BCE98F"></circle><circle cx="340" cy="166" r="9" fill="#BCE98F"></circle>
+            <circle cx="430" cy="126" r="11" fill="#F2B33D"></circle><text x="418" y="118" text-anchor="end" font-size="13" font-weight="700" fill="#F5CF86">2소대 박OO</text>
+            <circle cx="470" cy="110" r="22" fill="none" stroke="#FF8A7A" stroke-width="2" opacity="0.6"></circle>
+            <circle cx="470" cy="110" r="12" fill="#FF8A7A"></circle><text x="470" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="#FFB3A8">1소대 최OO</text>
+            <text x="560" y="200" font-size="13" fill="#9DB0A6">후송 예상 14분 · 임도 경유</text>
+          </svg>
+        </div>
+      </div>
+
+      <div style="background: #131F1B; border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px"><h2 style="margin: 0; font-size: 16px; font-weight: 700">{{ cur.name }} · 최근 30분 생체 추세</h2><span style="font-size: 12px; color: #9DB0A6">심부체온(추정) 실선 · 심박 회색 · 개인 기준 {{ cur.limit }}°C</span></div>
+        <svg viewBox="0 0 640 200" width="100%" height="200" preserveAspectRatio="xMidYMid meet" role="img" aria-label="{{ cur.chartAria }}">
+          <line x1="40" y1="{{ cur.limitY }}" x2="630" y2="{{ cur.limitY }}" stroke="#FF8A7A" stroke-width="1.5" stroke-dasharray="5 5"></line>
+          <text x="44" y="{{ cur.limitLabelY }}" font-size="12" fill="#FFB3A8">개인 기준 {{ cur.limit }}</text>
+          <polyline points="{{ cur.hrPts }}" fill="none" stroke="#5E7268" stroke-width="2"></polyline>
+          <polyline points="{{ cur.pts }}" fill="none" stroke="{{ cur.color }}" stroke-width="3" stroke-linejoin="round"></polyline>
+          <text x="40" y="194" font-size="12" fill="#9DB0A6">12:47</text><text x="335" y="194" text-anchor="middle" font-size="12" fill="#9DB0A6">13:02</text><text x="630" y="194" text-anchor="end" font-size="12" fill="#9DB0A6">13:17</text>
+          <text x="0" y="22" font-size="12" fill="#9DB0A6">38.8</text><text x="0" y="178" font-size="12" fill="#9DB0A6">36.8</text>
+        </svg>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px">
+          <span style="background: #17241F; border-radius: 8px; padding: 6px 10px">13:02 단말 선제 경고</span>
+          <span style="background: #17241F; border-radius: 8px; padding: 6px 10px">13:11 기준 도달</span>
+          <span style="background: #17241F; border-radius: 8px; padding: 6px 10px">13:17 SBAR 전송</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+      <div style="background: #131F1B; border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 700">수신 보고 목록</h2>
+        <sc-for list="{{ alerts }}" as="a" hint-placeholder-count="2">
+          <button onClick="{{ a.pick }}" aria-pressed="{{ a.on }}" style="min-height: 56px; border: 1px solid {{ a.border }}; border-radius: 12px; background: {{ a.bg }}; color: #E8EFE9; display: flex; align-items: center; gap: 12px; padding: 10px 12px; text-align: left; cursor: pointer">
+            <span style="width: 10px; height: 10px; border-radius: 50%; background: {{ a.color }}; flex-shrink: 0"></span>
+            <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 700">{{ a.name }}</span><span style="font-size: 12px; color: #9DB0A6">{{ a.unit }} · {{ a.time }}</span></span>
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 600; color: {{ a.color }}">{{ a.temp }}°C</span>
+          </button>
+        </sc-for>
+      </div>
+
+      <div style="background: #131F1B; border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 16px; font-weight: 700">SBAR 보고서</h2><span style="font-size: 12px; color: #9DB0A6">{{ cur.unit }}장 작성 · 자동 초안</span></div>
+        <sc-for list="{{ sbar }}" as="b" hint-placeholder-count="4">
+          <div style="display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid #22322B">
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 20px; font-weight: 600; color: #BCE98F; width: 18px">{{ b.k }}</span>
+            <span style="flex: 1; font-size: 14px; line-height: 1.55"><b style="color: #C5D3CB">{{ b.t }}</b> · {{ b.v }}</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="background: #131F1B; border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 700">후송 진행</h2>
+        <sc-for list="{{ flow }}" as="f" hint-placeholder-count="4">
+          <div style="display: flex; align-items: center; gap: 12px; font-size: 14px">
+            <span style="width: 24px; height: 24px; border-radius: 50%; background: {{ f.dot }}; color: {{ f.nc }}; font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0">{{ f.n }}</span>
+            <span style="flex: 1; color: {{ f.tc }}">{{ f.t }}</span>
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #9DB0A6">{{ f.time }}</span>
+          </div>
+        </sc-for>
+        <div style="display: flex; gap: 8px; margin-top: 4px">
+          <button onClick="{{ next }}" disabled="{{ doneAll }}" style="flex: 1; min-height: 48px; border: 0; border-radius: 12px; background: {{ btnBg }}; color: {{ btnFg }}; font-size: 15px; font-weight: 900; cursor: pointer">{{ nextLabel }}</button>
+          <button onClick="{{ reset }}" style="min-height: 48px; padding: 0 14px; border: 1px solid #2A3D35; border-radius: 12px; background: transparent; color: #C5D3CB; font-size: 13px; cursor: pointer">처음부터</button>
+        </div>
+        <div style="font-size: 12px; color: #9DB0A6">진단과 후송 결정은 의무 인력·지휘관이 합니다. AI는 추세와 보고서 정리만 돕습니다.</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background: #131F1B; border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px"><h2 style="margin: 0; font-size: 16px; font-weight: 700">부대 위험 지도 · 이번 달 행군로 구간별 경고</h2><span style="font-size: 12px; color: #9DB0A6">다음 훈련 지침과 경고 기준 보정에 반영</span></div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px">
+      <sc-for list="{{ zones }}" as="z" hint-placeholder-count="5">
+        <div style="background: #17241F; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+          <div style="display: flex; justify-content: space-between; font-size: 13px"><span>{{ z.n }}</span><b style="font-family: 'IBM Plex Mono', monospace; color: {{ z.c }}">{{ z.v }}건</b></div>
+          <div style="height: 6px; background: #22322B; border-radius: 3px"><div style="height: 6px; width: {{ z.w }}; background: {{ z.c }}; border-radius: 3px"></div></div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+  <div style="font-size: 12px; color: #7F948A">가상 시연 데이터 · 실제 장병 정보 아님</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1270}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sel: 0, step: 1 }; }
+  renderVals() {
+    const y = (t) => (170 - (t - 36.8) / 2.0 * 150).toFixed(1);
+    const yh = (h) => (170 - (h - 80) / 110 * 150).toFixed(1);
+    const P = [
+      { name: '최OO 일병', unit: '1소대', time: '13:17 SBAR', temp: 38.4, hr: 168, limit: 38.1, color: '#FF8A7A', bg: '#3A1A16',
+        trend: [37.3, 37.4, 37.5, 37.7, 37.8, 37.9, 38.0, 38.1, 38.2, 38.3, 38.4], hrs: [128, 132, 138, 142, 147, 151, 155, 159, 162, 165, 168],
+        sbar: ['13:15 1소대 최OO 일병, 심부체온 38.4°C, 심박 168. 개인 기준 38.1°C 초과.', '전날 02–04시 경계근무, 피로 높음. WBGT 31.2, 9km 지점.', '30분간 지속 상승. 온열질환 의심(의무 판단 필요).', '처치: 행군 중지·그늘 이동, 장구 해제. 의무대 확인·후송 판단 요청.'] },
+      { name: '박OO 상병', unit: '2소대', time: '13:14 선제 경고', temp: 37.9, hr: 151, limit: 38.1, color: '#F2B33D', bg: '#3A2B10',
+        trend: [37.2, 37.3, 37.3, 37.4, 37.5, 37.5, 37.6, 37.7, 37.7, 37.8, 37.9], hrs: [122, 125, 128, 131, 135, 138, 141, 144, 146, 149, 151],
+        sbar: ['13:14 2소대 박OO 상병, 심부체온 37.9°C, 약 18분 뒤 기준 도달 예상.', '전날 00–02시 경계근무, 피로 높음.', '완만한 상승. 현재 처치로 관찰 중.', '처치: 속도 조절·수분 섭취. 10분 뒤 재보고 예정.'] }
+    ];
+    const sel = this.state.sel;
+    const p = P[sel];
+    const cur = Object.assign({}, p, {
+      limit: p.limit.toFixed(1),
+      pts: p.trend.map((t, k) => (40 + k * 59).toFixed(0) + ',' + y(t)).join(' '),
+      hrPts: p.hrs.map((h, k) => (40 + k * 59).toFixed(0) + ',' + yh(h)).join(' '),
+      limitY: y(p.limit), limitLabelY: (parseFloat(y(p.limit)) - 6).toFixed(1),
+      chartAria: p.name + ' 최근 30분 심부체온과 심박 추세, 개인 기준 ' + p.limit.toFixed(1) + '도'
+    });
+    const alerts = P.map((a, i) => ({ name: a.name, unit: a.unit, time: a.time, temp: a.temp.toFixed(1), color: a.color,
+      on: i === sel ? 'true' : 'false', bg: i === sel ? a.bg : '#17241F', border: i === sel ? a.color : '#22322B',
+      pick: () => this.setState({ sel: i }) }));
+    const labels = ['단말 경고·SBAR 수신', '의무대 보고 확인', '군의관 원격 지도·후송 지시', '후송 차량 출발', '의무대 도착·인계'];
+    const times = ['13:17', '13:18', '13:19', '13:20', '13:34 예정'];
+    const step = this.state.step;
+    const flow = labels.map((t, k) => ({ n: String(k + 1), t: t, time: k <= step ? times[k] : '—',
+      dot: k <= step ? '#BCE98F' : '#2A3D35', nc: k <= step ? '#0E1613' : '#C5D3CB', tc: k <= step ? '#E8EFE9' : '#7F948A' }));
+    const nextLabels = ['의무대 확인', '후송 지시', '차량 출발 기록', '도착·인계 완료', '완료됨'];
+    const doneAll = step >= labels.length - 1;
+    const zones = [
+      { n: '0–3km 평지', v: 2 }, { n: '3–6km 오르막', v: 9 }, { n: '6–9km 능선', v: 14 }, { n: '9–12km 임도', v: 6 }, { n: '12km~ 복귀', v: 3 }
+    ].map((z) => ({ n: z.n, v: z.v, w: Math.round(z.v / 14 * 100) + '%', c: z.v >= 10 ? '#FF8A7A' : (z.v >= 5 ? '#F2B33D' : '#BCE98F') }));
+    return {
+      cur: cur, alerts: alerts, flow: flow, zones: zones,
+      sbar: [{ k: 'S', t: '상황', v: p.sbar[0] }, { k: 'B', t: '배경', v: p.sbar[1] }, { k: 'A', t: '평가', v: p.sbar[2] }, { k: 'R', t: '요청', v: p.sbar[3] }],
+      next: () => this.setState({ step: Math.min(step + 1, labels.length - 1) }),
+      reset: () => this.setState({ step: 1 }),
+      nextLabel: nextLabels[step], doneAll: doneAll,
+      btnBg: doneAll ? '#22322B' : '#BCE98F', btnFg: doneAll ? '#9DB0A6' : '#0E1613'
+    };
+  }
+}
+</script>
+</body>
+</html>

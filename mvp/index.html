@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MED-CORE MVP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;background:#0E1613;color:#E8EFE9;font-family:'Noto Sans KR',sans-serif}
+  main{max-width:960px;margin:0 auto;padding:56px 24px}
+  h1{font-size:40px;font-weight:900;margin:0 0 8px}
+  p{color:#9DB0A6;line-height:1.6;margin:0 0 32px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  a.card{display:flex;flex-direction:column;gap:8px;background:#17241F;border-radius:18px;padding:22px;color:#E8EFE9;text-decoration:none;border:1px solid #22322B}
+  a.card:hover{border-color:#BCE98F}
+  .n{color:#BCE98F;font-weight:700;font-size:13px}
+  .t{font-size:20px;font-weight:900}
+  .d{color:#9DB0A6;font-size:14px;line-height:1.5}
+  footer{margin-top:40px;font-size:12px;color:#7F948A}
+</style>
+</head>
+<body>
+<main>
+  <h1>MED-CORE MVP</h1>
+  <p>스트랩이 생체 추세를 재고, 소대장 단말이 경고와 처치를 안내하고, 위기 시 SBAR 보고서가 지통실·의무대로 갑니다.</p>
+  <div class="grid">
+    <a class="card" href="strap.html"><span class="n">01</span><span class="t">팔 착용 스트랩</span><span class="d">무발광 상완 스트랩의 구조와 목표 사양</span></a>
+    <a class="card" href="terminal.html"><span class="n">02</span><span class="t">소대장 단말</span><span class="d">소대 현황 → 개인 상세·처치 안내 → SBAR 전송</span></a>
+    <a class="card" href="dashboard.html"><span class="n">03</span><span class="t">지통실·의무대 대시보드</span><span class="d">긴급 SBAR 수신, 위치·추세, 후송 진행, 위험 지도</span></a>
+  </div>
+  <footer>2026 동계 K-국방 보건의료 리더스캠프 9팀 · 모든 수치와 인물은 가상 시연 데이터입니다. 경고 기준값은 예시이며 실제 기준은 의무 인력이 정합니다.</footer>
+</main>
+</body>
+</html>
