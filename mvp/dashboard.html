@@ -7,18 +7,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
-  html,body{margin:0;background:#0B1210;color:#E8EFE9;font-family:'Noto Sans KR',sans-serif}
-  a{color:#BCE98F}
+  html,body{margin:0;background:#FAF5EE;color:#2F2721;font-family:'Noto Sans KR',sans-serif}
+  a{color:#A94E24}
   button{font-family:inherit}
   .mono{font-family:'IBM Plex Mono',monospace}
-  .muted{color:#9DB0A6}
+  .muted{color:#6C6058}
   .page{box-sizing:border-box;padding:clamp(12px,2vw,20px) clamp(12px,3vw,24px) 28px;display:flex;flex-direction:column;gap:16px;max-width:1600px;margin:0 auto;min-width:0}
-  .card{min-width:0;box-sizing:border-box;background:#131F1B;border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;overflow-wrap:anywhere}
+  .card{min-width:0;box-sizing:border-box;background:#FFFDF9;border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;overflow-wrap:anywhere}
   .card h2{margin:0;font-size:16px;font-weight:700}
   .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center}
-  .pill{background:#17241F;border-radius:999px;padding:7px 12px;font-size:13px;color:#C5D3CB}
-  .chip{background:#17241F;border-radius:8px;padding:6px 10px;font-size:13px}
-  .gridbg{background-color:#101B17;background-image:linear-gradient(#1A2924 1px,transparent 1px),linear-gradient(90deg,#1A2924 1px,transparent 1px);background-size:40px 40px;border-radius:12px;overflow:hidden}
+  .pill{background:#FFFDF9;border-radius:999px;padding:7px 12px;font-size:13px;color:#6C6058}
+  .chip{background:#FFFDF9;border-radius:8px;padding:6px 10px;font-size:13px}
+  .gridbg{background-color:#F4EBDF;background-image:linear-gradient(#EBE0D2 1px,transparent 1px),linear-gradient(90deg,#EBE0D2 1px,transparent 1px);background-size:40px 40px;border-radius:12px;overflow:hidden}
   .cols{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
   .main{flex:1.4 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px}
   .side{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:16px}
@@ -26,7 +26,7 @@
   .map-scroll svg,.chart-scroll svg{display:block;max-width:none}
   .chart-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
   .chart-scroll svg{min-width:560px}
-  .scroll-hint{display:none;color:#9DB0A6;font-size:11px}
+  .scroll-hint{display:none;color:#6C6058;font-size:11px}
   @media(max-width:900px){.main,.side{flex:1 1 100%}}
   @media(max-width:600px){
     .page{gap:12px}
@@ -43,10 +43,10 @@
 <div id="app"></div>
 <script>
 const P = [
-  { name: '최OO 일병', unit: '1소대', time: '13:17 SBAR', temp: 38.4, hr: 168, limit: 38.1, color: '#FF8A7A', bg: '#3A1A16',
+  { name: '최OO 일병', unit: '1소대', time: '13:17 SBAR', temp: 38.4, hr: 168, limit: 38.1, color: '#A8342A', bg: '#F6D7D2',
     trend: [37.3, 37.4, 37.5, 37.7, 37.8, 37.9, 38.0, 38.1, 38.2, 38.3, 38.4], hrs: [128, 132, 138, 142, 147, 151, 155, 159, 162, 165, 168],
     sbar: ['13:15 1소대 최OO 일병, 심부체온 38.4°C, 심박 168. 개인 기준 38.1°C 초과.', '전날 02–04시 경계근무, 피로 높음. WBGT 31.2, 9km 지점.', '30분간 지속 상승. 온열질환 의심(의무 판단 필요).', '처치: 행군 중지·그늘 이동, 장구 해제. 의무대 확인·후송 판단 요청.'] },
-  { name: '박OO 상병', unit: '2소대', time: '13:14 선제 경고', temp: 37.9, hr: 151, limit: 38.1, color: '#F2B33D', bg: '#3A2B10',
+  { name: '박OO 상병', unit: '2소대', time: '13:14 선제 경고', temp: 37.9, hr: 151, limit: 38.1, color: '#A8701A', bg: '#FBF0D9',
     trend: [37.2, 37.3, 37.3, 37.4, 37.5, 37.5, 37.6, 37.7, 37.7, 37.8, 37.9], hrs: [122, 125, 128, 131, 135, 138, 141, 144, 146, 149, 151],
     sbar: ['13:14 2소대 박OO 상병, 심부체온 37.9°C, 약 18분 뒤 기준 도달 예상.', '전날 00–02시 경계근무, 피로 높음.', '완만한 상승. 현재 처치로 관찰 중.', '처치: 속도 조절·수분 섭취. 10분 뒤 재보고 예정.'] }
 ];
@@ -67,58 +67,58 @@ function render() {
   document.getElementById('app').innerHTML = `<div class="page">
   <div class="row">
     <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><a href="index.html" class="mono" style="font-weight:600;font-size:15px;letter-spacing:.06em;text-decoration:none">MED-CORE</a><h1 style="margin:0;font-size:22px;font-weight:900">3대대 지휘통제실 · 대대 의무대 관제</h1></div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap"><span class="pill">혹서기 행군 · 1·2중대</span><span class="pill" style="color:#BCE98F">● 부대 폐쇄망 연결</span><span class="pill mono">13:18 · WBGT 31.2</span></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><span class="pill">혹서기 행군 · 1·2중대</span><span class="pill" style="color:#A94E24">● 부대 폐쇄망 연결</span><span class="pill mono">13:18 · WBGT 31.2</span></div>
   </div>
-  <div style="background:#3A1A16;border:1px solid #7A2E24;border-radius:16px;padding:14px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px">
-    <span style="background:#FF8A7A;color:#1A0C0A;font-weight:900;font-size:13px;padding:5px 10px;border-radius:8px">긴급 SBAR</span>
+  <div style="background:#F6D7D2;border:1px solid #A8342A;border-radius:16px;padding:14px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px">
+    <span style="background:#F6D7D2;color:#A8342A;font-weight:900;font-size:13px;padding:5px 10px;border-radius:8px">긴급 SBAR</span>
     <span style="font-size:16px;font-weight:700">13:17 수신 · 1중대 1소대 최OO 일병 · 심부체온 38.4°C, 개인 기준 초과</span>
-    <span style="font-size:13px;color:#FFB3A8">보낸 사람 1소대장 · 처치 2단계 진행</span>
+    <span style="font-size:13px;color:#A8342A">보낸 사람 1소대장 · 처치 2단계 진행</span>
   </div>
   <div class="cols">
     <div class="main">
       <div class="card">
-        <div class="row"><h2>훈련장 위치 · 행군로 9km 지점</h2><span class="muted" style="font-size:12px"><span style="color:#FF8A7A">●</span> 위험 <span style="color:#F2B33D">●</span> 주의 <span style="color:#BCE98F">●</span> 정상 · <span style="color:#E8EFE9">■</span> 후송 차량</span></div>
+        <div class="row"><h2>훈련장 위치 · 행군로 9km 지점</h2><span class="muted" style="font-size:12px"><span style="color:#A8342A">●</span> 위험 <span style="color:#A8701A">●</span> 주의 <span style="color:#5E7F45">●</span> 정상 · <span style="color:#2F2721">■</span> 후송 차량</span></div>
         <span class="scroll-hint">지도를 좌우로 밀어 전체 구간을 확인하세요</span>
         <div class="gridbg map-scroll"><svg viewBox="0 0 800 300" width="100%" height="300" role="img" aria-label="훈련장 지도: 행군로 위 1소대 위험 1명, 2소대 주의 1명">
-          <polyline points="40,250 160,220 260,170 360,160 470,110 600,90 740,50" fill="none" stroke="#3E5A4E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-          <polyline points="40,250 160,220 260,170 360,160 470,110" fill="none" stroke="#BCE98F" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
-          <rect x="34" y="262" width="80" height="26" rx="6" fill="#17241F"/><text x="74" y="280" text-anchor="middle" font-size="13" fill="#C5D3CB">출발 07:30</text>
-          <rect x="690" y="16" width="96" height="26" rx="6" fill="#17241F"/><text x="738" y="34" text-anchor="middle" font-size="13" fill="#C5D3CB">대대 의무대</text>
-          <rect x="726" y="52" width="22" height="16" rx="3" fill="#E8EFE9"/>
-          <circle cx="360" cy="160" r="9" fill="#BCE98F"/><circle cx="380" cy="152" r="9" fill="#BCE98F"/><circle cx="340" cy="166" r="9" fill="#BCE98F"/>
-          <circle cx="430" cy="126" r="11" fill="#F2B33D"/><text x="418" y="118" text-anchor="end" font-size="13" font-weight="700" fill="#F5CF86">2소대 박OO</text>
-          <circle cx="470" cy="110" r="22" fill="none" stroke="#FF8A7A" stroke-width="2" opacity="0.6"/>
-          <circle cx="470" cy="110" r="12" fill="#FF8A7A"/><text x="470" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="#FFB3A8">1소대 최OO</text>
-          <text x="560" y="200" font-size="13" fill="#9DB0A6">후송 예상 14분 · 임도 경유</text>
+          <polyline points="40,250 160,220 260,170 360,160 470,110 600,90 740,50" fill="none" stroke="#8F8379" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="40,250 160,220 260,170 360,160 470,110" fill="none" stroke="#E2804D" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+          <rect x="34" y="262" width="80" height="26" rx="6" fill="#FFFDF9"/><text x="74" y="280" text-anchor="middle" font-size="13" fill="#6C6058">출발 07:30</text>
+          <rect x="690" y="16" width="96" height="26" rx="6" fill="#FFFDF9"/><text x="738" y="34" text-anchor="middle" font-size="13" fill="#6C6058">대대 의무대</text>
+          <rect x="726" y="52" width="22" height="16" rx="3" fill="#2F2721"/>
+          <circle cx="360" cy="160" r="9" fill="#5E7F45"/><circle cx="380" cy="152" r="9" fill="#5E7F45"/><circle cx="340" cy="166" r="9" fill="#5E7F45"/>
+          <circle cx="430" cy="126" r="11" fill="#A8701A"/><text x="418" y="118" text-anchor="end" font-size="13" font-weight="700" fill="#A8701A">2소대 박OO</text>
+          <circle cx="470" cy="110" r="22" fill="none" stroke="#A8342A" stroke-width="2" opacity="0.6"/>
+          <circle cx="470" cy="110" r="12" fill="#A8342A"/><text x="470" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="#A8342A">1소대 최OO</text>
+          <text x="560" y="200" font-size="13" fill="#6C6058">후송 예상 14분 · 임도 경유</text>
         </svg></div>
       </div>
       <div class="card">
         <div class="row"><h2>${p.name} · 최근 30분 생체 추세</h2><span class="muted" style="font-size:12px">심부체온(추정) 실선 · 심박 회색 · 개인 기준 ${p.limit.toFixed(1)}°C</span></div>
         <span class="scroll-hint">그래프를 좌우로 밀어 시간대를 확인하세요</span>
         <div class="chart-scroll"><svg viewBox="0 0 640 200" width="100%" height="200" role="img" aria-label="${p.name} 최근 30분 심부체온과 심박 추세">
-          <line x1="40" y1="${ly}" x2="630" y2="${ly}" stroke="#FF8A7A" stroke-width="1.5" stroke-dasharray="5 5"/>
-          <text x="44" y="${(ly - 6).toFixed(1)}" font-size="12" fill="#FFB3A8">개인 기준 ${p.limit.toFixed(1)}</text>
-          <polyline points="${hrPts}" fill="none" stroke="#5E7268" stroke-width="2"/>
+          <line x1="40" y1="${ly}" x2="630" y2="${ly}" stroke="#A8342A" stroke-width="1.5" stroke-dasharray="5 5"/>
+          <text x="44" y="${(ly - 6).toFixed(1)}" font-size="12" fill="#A8342A">개인 기준 ${p.limit.toFixed(1)}</text>
+          <polyline points="${hrPts}" fill="none" stroke="#8F8379" stroke-width="2"/>
           <polyline points="${pts}" fill="none" stroke="${p.color}" stroke-width="3" stroke-linejoin="round"/>
-          <text x="40" y="194" font-size="12" fill="#9DB0A6">12:47</text><text x="335" y="194" text-anchor="middle" font-size="12" fill="#9DB0A6">13:02</text><text x="630" y="194" text-anchor="end" font-size="12" fill="#9DB0A6">13:17</text>
-          <text x="0" y="22" font-size="12" fill="#9DB0A6">38.8</text><text x="0" y="178" font-size="12" fill="#9DB0A6">36.8</text>
+          <text x="40" y="194" font-size="12" fill="#6C6058">12:47</text><text x="335" y="194" text-anchor="middle" font-size="12" fill="#6C6058">13:02</text><text x="630" y="194" text-anchor="end" font-size="12" fill="#6C6058">13:17</text>
+          <text x="0" y="22" font-size="12" fill="#6C6058">38.8</text><text x="0" y="178" font-size="12" fill="#6C6058">36.8</text>
         </svg></div>
         <div style="display:flex;flex-wrap:wrap;gap:8px"><span class="chip">13:02 단말 선제 경고</span><span class="chip">13:11 기준 도달</span><span class="chip">13:17 SBAR 전송</span></div>
       </div>
     </div>
     <div class="side">
       <div class="card"><h2>수신 보고 목록</h2>
-        ${P.map((a, i) => { const on = i === st.sel; return `<button onclick="set({sel:${i}})" aria-pressed="${on}" style="min-height:56px;border:1px solid ${on ? a.color : '#22322B'};border-radius:12px;background:${on ? a.bg : '#17241F'};color:#E8EFE9;display:flex;align-items:center;gap:12px;padding:10px 12px;text-align:left;cursor:pointer"><span style="width:10px;height:10px;border-radius:50%;background:${a.color};flex-shrink:0"></span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:700">${a.name}</span><span class="muted" style="font-size:12px">${a.unit} · ${a.time}</span></span><span class="mono" style="font-size:15px;font-weight:600;color:${a.color}">${a.temp.toFixed(1)}°C</span></button>`; }).join('')}
+        ${P.map((a, i) => { const on = i === st.sel; return `<button onclick="set({sel:${i}})" aria-pressed="${on}" style="min-height:56px;border:1px solid ${on ? a.color : '#EBE0D2'};border-radius:12px;background:${on ? a.bg : '#FFFDF9'};color:#2F2721;display:flex;align-items:center;gap:12px;padding:10px 12px;text-align:left;cursor:pointer"><span style="width:10px;height:10px;border-radius:50%;background:${a.color};flex-shrink:0"></span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:700">${a.name}</span><span class="muted" style="font-size:12px">${a.unit} · ${a.time}</span></span><span class="mono" style="font-size:15px;font-weight:600;color:${a.color}">${a.temp.toFixed(1)}°C</span></button>`; }).join('')}
       </div>
       <div class="card">
         <div class="row"><h2>SBAR 보고서</h2><span class="muted" style="font-size:12px">${p.unit}장 작성 · 자동 초안</span></div>
-        ${['S', 'B', 'A', 'R'].map((k, i) => `<div style="display:flex;gap:12px;padding:10px 0;border-top:1px solid #22322B"><span class="mono" style="font-size:20px;font-weight:600;color:#BCE98F;width:18px">${k}</span><span style="flex:1;font-size:14px;line-height:1.55"><b style="color:#C5D3CB">${['상황', '배경', '평가', '요청'][i]}</b> · ${p.sbar[i]}</span></div>`).join('')}
+        ${['S', 'B', 'A', 'R'].map((k, i) => `<div style="display:flex;gap:12px;padding:10px 0;border-top:1px solid #EBE0D2"><span class="mono" style="font-size:20px;font-weight:600;color:#A94E24;width:18px">${k}</span><span style="flex:1;font-size:14px;line-height:1.55"><b style="color:#6C6058">${['상황', '배경', '평가', '요청'][i]}</b> · ${p.sbar[i]}</span></div>`).join('')}
       </div>
       <div class="card"><h2>후송 진행</h2>
-        ${FLOW.map(([t, time], k) => { const on = k <= st.step; return `<div style="display:flex;align-items:center;gap:12px;font-size:14px"><span style="width:24px;height:24px;border-radius:50%;background:${on ? '#BCE98F' : '#2A3D35'};color:${on ? '#0E1613' : '#C5D3CB'};font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0">${k + 1}</span><span style="flex:1;color:${on ? '#E8EFE9' : '#7F948A'}">${t}</span><span class="mono muted" style="font-size:13px">${on ? time : '—'}</span></div>`; }).join('')}
+        ${FLOW.map(([t, time], k) => { const on = k <= st.step; return `<div style="display:flex;align-items:center;gap:12px;font-size:14px"><span style="width:24px;height:24px;border-radius:50%;background:${on ? '#E2804D' : '#EBE0D2'};color:${on ? '#2F2721' : '#6C6058'};font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0">${k + 1}</span><span style="flex:1;color:${on ? '#2F2721' : '#8F8379'}">${t}</span><span class="mono muted" style="font-size:13px">${on ? time : '—'}</span></div>`; }).join('')}
         <div style="display:flex;gap:8px;margin-top:4px">
-          <button onclick="set({step:Math.min(st.step+1,${FLOW.length - 1})})" ${doneAll ? 'disabled' : ''} style="flex:1;min-height:48px;border:0;border-radius:12px;background:${doneAll ? '#22322B' : '#BCE98F'};color:${doneAll ? '#9DB0A6' : '#0E1613'};font-size:15px;font-weight:900;cursor:pointer">${NEXT[st.step]}</button>
-          <button onclick="set({step:1})" style="min-height:48px;padding:0 14px;border:1px solid #2A3D35;border-radius:12px;background:transparent;color:#C5D3CB;font-size:13px;cursor:pointer">처음부터</button>
+          <button onclick="set({step:Math.min(st.step+1,${FLOW.length - 1})})" ${doneAll ? 'disabled' : ''} style="flex:1;min-height:48px;border:0;border-radius:12px;background:${doneAll ? '#EBE0D2' : '#E2804D'};color:${doneAll ? '#6C6058' : '#2F2721'};font-size:15px;font-weight:900;cursor:pointer">${NEXT[st.step]}</button>
+          <button onclick="set({step:1})" style="min-height:48px;padding:0 14px;border:1px solid #EBE0D2;border-radius:12px;background:transparent;color:#6C6058;font-size:13px;cursor:pointer">처음부터</button>
         </div>
         <div class="muted" style="font-size:12px">진단과 후송 결정은 의무 인력·지휘관이 합니다. AI는 추세와 보고서 정리만 돕습니다.</div>
       </div>
@@ -127,10 +127,10 @@ function render() {
   <div class="card">
     <div class="row"><h2>부대 위험 지도 · 이번 달 행군로 구간별 경고</h2><span class="muted" style="font-size:12px">다음 훈련 지침과 경고 기준 보정에 반영</span></div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
-      ${ZONES.map(([n, v]) => { const c = v >= 10 ? '#FF8A7A' : (v >= 5 ? '#F2B33D' : '#BCE98F'); return `<div style="background:#17241F;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;font-size:13px"><span>${n}</span><b class="mono" style="color:${c}">${v}건</b></div><div style="height:6px;background:#22322B;border-radius:3px"><div style="height:6px;width:${Math.round(v / 14 * 100)}%;background:${c};border-radius:3px"></div></div></div>`; }).join('')}
+      ${ZONES.map(([n, v]) => { const c = v >= 10 ? '#A8342A' : (v >= 5 ? '#A8701A' : '#5E7F45'); return `<div style="background:#FFFDF9;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;font-size:13px"><span>${n}</span><b class="mono" style="color:${c}">${v}건</b></div><div style="height:6px;background:#EBE0D2;border-radius:3px"><div style="height:6px;width:${Math.round(v / 14 * 100)}%;background:${c};border-radius:3px"></div></div></div>`; }).join('')}
     </div>
   </div>
-  <div style="font-size:12px;color:#7F948A">가상 시연 데이터 · 실제 장병 정보 아님</div>
+  <div style="font-size:12px;color:#8F8379">가상 시연 데이터 · 실제 장병 정보 아님</div>
 </div>`;
 }
 render();
