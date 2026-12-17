@@ -8,18 +8,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
-  html,body{margin:0;background:#FAF5EE;color:#2F2721;font-family:'Noto Sans KR',sans-serif}
-  a{color:#A94E24}
+  html,body{margin:0;background:#F4F8F2;color:#14281B;font-family:'Noto Sans KR',sans-serif}
+  a{color:#0F3D1F}
   button{font-family:inherit}
   .mono{font-family:'IBM Plex Mono',monospace}
-  .muted{color:#6C6058}
+  .muted{color:#52685A}
   .page{box-sizing:border-box;padding:clamp(12px,2vw,20px) clamp(12px,3vw,24px) 28px;display:flex;flex-direction:column;gap:16px;max-width:1600px;margin:0 auto;min-width:0}
-  .card{min-width:0;box-sizing:border-box;background:#FFFDF9;border:1px solid #EBE0D2;border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;overflow-wrap:anywhere}
+  .card{min-width:0;box-sizing:border-box;background:#FCFEFB;border:1px solid #D7E5D4;border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;overflow-wrap:anywhere}
   .card h2{margin:0;font-size:16px;font-weight:700}
+  .brand-mark{display:block;height:30px;width:auto;max-width:42vw}
   .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center}
-  .pill{background:#F4EBDF;border-radius:999px;padding:7px 12px;font-size:13px;color:#5A4E46}
-  .chip{background:#F4EBDF;border-radius:8px;padding:6px 10px;font-size:13px}
-  .gridbg{background-color:#F5EDE2;background-image:linear-gradient(#EBE0D2 1px,transparent 1px),linear-gradient(90deg,#EBE0D2 1px,transparent 1px);background-size:40px 40px;border-radius:12px;overflow:hidden}
+  .pill{background:#EAF2E7;border-radius:999px;padding:7px 12px;font-size:13px;color:#41574A}
+  .chip{background:#EAF2E7;border-radius:8px;padding:6px 10px;font-size:13px}
+  .gridbg{background-color:#EAF2E7;background-image:linear-gradient(#D7E5D4 1px,transparent 1px),linear-gradient(90deg,#D7E5D4 1px,transparent 1px);background-size:40px 40px;border-radius:12px;overflow:hidden}
   .cols{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
   .main{flex:1.4 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px}
   .side{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:16px}
@@ -27,7 +28,7 @@
   .map-scroll svg,.chart-scroll svg{display:block;max-width:none}
   .chart-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
   .chart-scroll svg{min-width:560px}
-  .scroll-hint{display:none;color:#6C6058;font-size:11px}
+  .scroll-hint{display:none;color:#52685A;font-size:11px}
   @media(max-width:900px){.main,.side{flex:1 1 100%}}
   @media(max-width:600px){
     .page{gap:12px}
@@ -78,19 +79,19 @@ function render() {
   <div class="cols">
     <div class="main">
       <div class="card">
-        <div class="row"><h2>훈련장 위치 · 행군로 9km 지점</h2><span class="muted" style="font-size:12px"><span style="color:#A8342A">●</span> 위험 <span style="color:#A8701A">●</span> 주의 <span style="color:#5E7F45">●</span> 정상 · <span style="color:#2F2721">■</span> 후송 차량</span></div>
+        <div class="row"><h2>훈련장 위치 · 행군로 9km 지점</h2><span class="muted" style="font-size:12px"><span style="color:#A8342A">●</span> 위험 <span style="color:#A8701A">●</span> 주의 <span style="color:#5E7F45">●</span> 정상 · <span style="color:#14281B">■</span> 후송 차량</span></div>
         <span class="scroll-hint">지도를 좌우로 밀어 전체 구간을 확인하세요</span>
         <div class="gridbg map-scroll"><svg viewBox="0 0 800 300" width="100%" height="300" role="img" aria-label="훈련장 지도: 행군로 위 1소대 위험 1명, 2소대 주의 1명">
-          <polyline points="40,250 160,220 260,170 360,160 470,110 600,90 740,50" fill="none" stroke="#E2D5C4" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-          <polyline points="40,250 160,220 260,170 360,160 470,110" fill="none" stroke="#E2804D" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
-          <rect x="34" y="262" width="80" height="26" rx="6" fill="#F4EBDF"/><text x="74" y="280" text-anchor="middle" font-size="13" fill="#5A4E46">출발 07:30</text>
-          <rect x="690" y="16" width="96" height="26" rx="6" fill="#F4EBDF"/><text x="738" y="34" text-anchor="middle" font-size="13" fill="#5A4E46">대대 의무대</text>
-          <rect x="726" y="52" width="22" height="16" rx="3" fill="#2F2721"/>
+          <polyline points="40,250 160,220 260,170 360,160 470,110 600,90 740,50" fill="none" stroke="#C2D8BE" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="40,250 160,220 260,170 360,160 470,110" fill="none" stroke="#2E7D32" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+          <rect x="34" y="262" width="80" height="26" rx="6" fill="#EAF2E7"/><text x="74" y="280" text-anchor="middle" font-size="13" fill="#41574A">출발 07:30</text>
+          <rect x="690" y="16" width="96" height="26" rx="6" fill="#EAF2E7"/><text x="738" y="34" text-anchor="middle" font-size="13" fill="#41574A">대대 의무대</text>
+          <rect x="726" y="52" width="22" height="16" rx="3" fill="#14281B"/>
           <circle cx="360" cy="160" r="9" fill="#5E7F45"/><circle cx="380" cy="152" r="9" fill="#5E7F45"/><circle cx="340" cy="166" r="9" fill="#5E7F45"/>
           <circle cx="430" cy="126" r="11" fill="#D9952B"/><text x="418" y="118" text-anchor="end" font-size="13" font-weight="700" fill="#A8701A">2소대 박OO</text>
           <circle cx="470" cy="110" r="22" fill="none" stroke="#A8342A" stroke-width="2" opacity="0.6"/>
           <circle cx="470" cy="110" r="12" fill="#A8342A"/><text x="470" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="#A8342A">1소대 최OO</text>
-          <text x="560" y="200" font-size="13" fill="#6C6058">후송 예상 14분 · 임도 경유</text>
+          <text x="560" y="200" font-size="13" fill="#52685A">후송 예상 14분 · 임도 경유</text>
         </svg></div>
       </div>
       <div class="card">
@@ -99,27 +100,27 @@ function render() {
         <div class="chart-scroll"><svg viewBox="0 0 640 200" width="100%" height="200" role="img" aria-label="${p.name} 최근 30분 심부체온과 심박 추세">
           <line x1="40" y1="${ly}" x2="630" y2="${ly}" stroke="#A8342A" stroke-width="1.5" stroke-dasharray="5 5"/>
           <text x="44" y="${(ly - 6).toFixed(1)}" font-size="12" fill="#A8342A">개인 기준 ${p.limit.toFixed(1)}</text>
-          <polyline points="${hrPts}" fill="none" stroke="#C9B8A4" stroke-width="2"/>
+          <polyline points="${hrPts}" fill="none" stroke="#A9BFAE" stroke-width="2"/>
           <polyline points="${pts}" fill="none" stroke="${p.color}" stroke-width="3" stroke-linejoin="round"/>
-          <text x="40" y="194" font-size="12" fill="#6C6058">12:47</text><text x="335" y="194" text-anchor="middle" font-size="12" fill="#6C6058">13:02</text><text x="630" y="194" text-anchor="end" font-size="12" fill="#6C6058">13:17</text>
-          <text x="0" y="22" font-size="12" fill="#6C6058">38.8</text><text x="0" y="178" font-size="12" fill="#6C6058">36.8</text>
+          <text x="40" y="194" font-size="12" fill="#52685A">12:47</text><text x="335" y="194" text-anchor="middle" font-size="12" fill="#52685A">13:02</text><text x="630" y="194" text-anchor="end" font-size="12" fill="#52685A">13:17</text>
+          <text x="0" y="22" font-size="12" fill="#52685A">38.8</text><text x="0" y="178" font-size="12" fill="#52685A">36.8</text>
         </svg></div>
         <div style="display:flex;flex-wrap:wrap;gap:8px"><span class="chip">13:02 단말 선제 경고</span><span class="chip">13:11 기준 도달</span><span class="chip">13:17 SBAR 전송</span></div>
       </div>
     </div>
     <div class="side">
       <div class="card"><h2>수신 보고 목록</h2>
-        ${P.map((a, i) => { const on = i === st.sel; return `<button onclick="set({sel:${i}})" aria-pressed="${on}" style="min-height:56px;border:1px solid ${on ? a.color : '#EBE0D2'};border-radius:12px;background:${on ? a.bg : '#F4EBDF'};color:#2F2721;display:flex;align-items:center;gap:12px;padding:10px 12px;text-align:left;cursor:pointer"><span style="width:10px;height:10px;border-radius:50%;background:${a.color};flex-shrink:0"></span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:700">${a.name}</span><span class="muted" style="font-size:12px">${a.unit} · ${a.time}</span></span><span class="mono" style="font-size:15px;font-weight:600;color:${a.color}">${a.temp.toFixed(1)}°C</span></button>`; }).join('')}
+        ${P.map((a, i) => { const on = i === st.sel; return `<button onclick="set({sel:${i}})" aria-pressed="${on}" style="min-height:56px;border:1px solid ${on ? a.color : '#D7E5D4'};border-radius:12px;background:${on ? a.bg : '#EAF2E7'};color:#14281B;display:flex;align-items:center;gap:12px;padding:10px 12px;text-align:left;cursor:pointer"><span style="width:10px;height:10px;border-radius:50%;background:${a.color};flex-shrink:0"></span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:700">${a.name}</span><span class="muted" style="font-size:12px">${a.unit} · ${a.time}</span></span><span class="mono" style="font-size:15px;font-weight:600;color:${a.color}">${a.temp.toFixed(1)}°C</span></button>`; }).join('')}
       </div>
       <div class="card">
         <div class="row"><h2>SBAR 보고서</h2><span class="muted" style="font-size:12px">${p.unit}장 작성 · 자동 초안</span></div>
-        ${['S', 'B', 'A', 'R'].map((k, i) => `<div style="display:flex;gap:12px;padding:10px 0;border-top:1px solid #EBE0D2"><span class="mono" style="font-size:20px;font-weight:600;color:#A94E24;width:18px">${k}</span><span style="flex:1;font-size:14px;line-height:1.55"><b style="color:#5A4E46">${['상황', '배경', '평가', '요청'][i]}</b> · ${p.sbar[i]}</span></div>`).join('')}
+        ${['S', 'B', 'A', 'R'].map((k, i) => `<div style="display:flex;gap:12px;padding:10px 0;border-top:1px solid #D7E5D4"><span class="mono" style="font-size:20px;font-weight:600;color:#0F3D1F;width:18px">${k}</span><span style="flex:1;font-size:14px;line-height:1.55"><b style="color:#41574A">${['상황', '배경', '평가', '요청'][i]}</b> · ${p.sbar[i]}</span></div>`).join('')}
       </div>
       <div class="card"><h2>후송 진행</h2>
-        ${FLOW.map(([t, time], k) => { const on = k <= st.step; return `<div style="display:flex;align-items:center;gap:12px;font-size:14px"><span style="width:24px;height:24px;border-radius:50%;background:${on ? '#E2804D' : '#E2D5C4'};color:${on ? '#2F2721' : '#5A4E46'};font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0">${k + 1}</span><span style="flex:1;color:${on ? '#2F2721' : '#8F8379'}">${t}</span><span class="mono muted" style="font-size:13px">${on ? time : '—'}</span></div>`; }).join('')}
+        ${FLOW.map(([t, time], k) => { const on = k <= st.step; return `<div style="display:flex;align-items:center;gap:12px;font-size:14px"><span style="width:24px;height:24px;border-radius:50%;background:${on ? '#7ED67A' : '#C2D8BE'};color:${on ? '#14281B' : '#41574A'};font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0">${k + 1}</span><span style="flex:1;color:${on ? '#14281B' : '#7B8F80'}">${t}</span><span class="mono muted" style="font-size:13px">${on ? time : '—'}</span></div>`; }).join('')}
         <div style="display:flex;gap:8px;margin-top:4px">
-          <button onclick="set({step:Math.min(st.step+1,${FLOW.length - 1})})" ${doneAll ? 'disabled' : ''} style="flex:1;min-height:48px;border:0;border-radius:12px;background:${doneAll ? '#EBE0D2' : '#E2804D'};color:${doneAll ? '#6C6058' : '#2F2721'};font-size:15px;font-weight:900;cursor:pointer">${NEXT[st.step]}</button>
-          <button onclick="set({step:1})" style="min-height:48px;padding:0 14px;border:1px solid #E2D5C4;border-radius:12px;background:transparent;color:#5A4E46;font-size:13px;cursor:pointer">처음부터</button>
+          <button onclick="set({step:Math.min(st.step+1,${FLOW.length - 1})})" ${doneAll ? 'disabled' : ''} style="flex:1;min-height:48px;border:0;border-radius:12px;background:${doneAll ? '#D7E5D4' : '#7ED67A'};color:${doneAll ? '#52685A' : '#14281B'};font-size:15px;font-weight:900;cursor:pointer">${NEXT[st.step]}</button>
+          <button onclick="set({step:1})" style="min-height:48px;padding:0 14px;border:1px solid #C2D8BE;border-radius:12px;background:transparent;color:#41574A;font-size:13px;cursor:pointer">처음부터</button>
         </div>
         <div class="muted" style="font-size:12px">진단과 후송 결정은 의무 인력·지휘관이 합니다. AI는 추세와 보고서 정리만 돕습니다.</div>
       </div>
@@ -128,10 +129,10 @@ function render() {
   <div class="card">
     <div class="row"><h2>부대 위험 지도 · 이번 달 행군로 구간별 경고</h2><span class="muted" style="font-size:12px">다음 훈련 지침과 경고 기준 보정에 반영</span></div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
-      ${ZONES.map(([n, v]) => { const c = v >= 10 ? '#A8342A' : (v >= 5 ? '#A8701A' : '#5E7F45'); return `<div style="background:#F4EBDF;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;font-size:13px"><span>${n}</span><b class="mono" style="color:${c}">${v}건</b></div><div style="height:6px;background:#EBE0D2;border-radius:3px"><div style="height:6px;width:${Math.round(v / 14 * 100)}%;background:${c};border-radius:3px"></div></div></div>`; }).join('')}
+      ${ZONES.map(([n, v]) => { const c = v >= 10 ? '#A8342A' : (v >= 5 ? '#A8701A' : '#5E7F45'); return `<div style="background:#EAF2E7;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;font-size:13px"><span>${n}</span><b class="mono" style="color:${c}">${v}건</b></div><div style="height:6px;background:#D7E5D4;border-radius:3px"><div style="height:6px;width:${Math.round(v / 14 * 100)}%;background:${c};border-radius:3px"></div></div></div>`; }).join('')}
     </div>
   </div>
-  <div style="font-size:12px;color:#8F8379">가상 시연 데이터 · 실제 장병 정보 아님</div>
+  <div style="font-size:12px;color:#7B8F80">가상 시연 데이터 · 실제 장병 정보 아님</div>
 </div>`;
 }
 render();
