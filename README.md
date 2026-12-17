@@ -12,6 +12,7 @@
 | `mvp/strap.html` | 팔 착용 스트랩(MED-CORE BAND)의 구조와 목표 사양 |
 | `mvp/terminal.html` | 소대장 단말: 소대 현황, 개인 상세·처치 안내, SBAR 보고 전송 |
 | `mvp/dashboard.html` | 지통실·의무대 대시보드: 긴급 SBAR 수신, 위치·생체 추세, 후송 진행, 부대 위험 지도 |
+| `mvp/screening.html` | 1단계 범위 초안: 근무표 기반 고위험 대원 선별, 선별 인원 경고 시뮬레이션, SBAR 초안 자동 작성 |
 
 `design/` 폴더에는 Claude 디자인 캔버스용 원본(`.dc.html`)이 들어 있습니다. 이 파일들은 캔버스 전용 형식이라 브라우저에서 바로 열리지 않습니다.
 
